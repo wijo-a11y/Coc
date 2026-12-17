@@ -4,172 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3, viewport-fit=cover">
 <title>Tagwerk – Küstenlichtung</title>
-<meta name="theme-color" content="#1e2d34">
+<meta name="theme-color" content="#3a332b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
 <style>
 :root {
-  --hud: #19242a;
-  --hud-dark: #10181d;
-  --hud-line: #2f424c;
-  --paper: #f3eee4;
-  --paper-2: #e6dfd1;
-  --ink: #1e292e;
-  --muted: #55656c;
-  --accent: #3d7a8a;
-  --accent-2: #5b9682;
-  --gold: #cfa355;
-  --warn: #9e4b3c;
+  --hud-bg: rgba(46, 38, 30, 0.9);
+  --hud-dark: #211a14;
+  --hud-border: #6e573e;
+  --paper: #f7efe0;
+  --paper-2: #eadec7;
+  --ink: #2b2118;
+  --muted: #695948;
+  --leaf: #5e8c45;
+  --sea: #4f8896;
+  --gold: #e3b24b;
+  --brick: #9e4736;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; overflow: hidden; user-select: none; }
 body {
   display: flex; flex-direction: column; height: 100dvh;
-  font: 15px/1.45 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: var(--ink); background: #142026;
+  font: 15px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink); background: #262019;
 }
-button, input, select, textarea { font: inherit; color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
-/* Kompakte, ruhige obere Leiste */
+/* Warmes Pergament- & Messing-HUD im Stil der Welt */
 header {
   position: relative; z-index: 6;
   display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center;
   padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
-  background: linear-gradient(180deg, #1d2b32f2, #152026f2);
-  color: var(--paper); border-bottom: 1px solid var(--hud-line);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(58, 47, 36, 0.94), rgba(40, 32, 24, 0.95));
+  color: var(--paper); border-bottom: 2px solid var(--hud-border);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
 }
-h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: .015em; }
-.subline { display: flex; gap: 8px; align-items: center; font-size: .75rem; color: #b7c7cf; }
-.weather-tag {
-  padding: 1px 7px; border-radius: 99px;
-  background: #253640; border: 1px solid #394f5c; color: #dce7ec;
+h1 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: .02em; color: #fff6e3; }
+.subline { display: flex; gap: 8px; align-items: center; font-size: .75rem; color: #dfd0b4; }
+.weather-pill {
+  padding: 1px 8px; border-radius: 99px;
+  background: rgba(227, 178, 75, 0.18); border: 1px solid rgba(227, 178, 75, 0.45);
+  color: #f8dfa2; font-weight: 600;
 }
 .stats { display: flex; gap: 6px; align-items: center; }
 .pill {
   display: flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 99px;
   background: var(--paper); color: var(--ink);
-  border: 1px solid #8f9b9e; font-size: .84rem; font-weight: 600;
+  border: 1.5px solid #8c6d4b; font-size: .84rem; font-weight: 700;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
-.coin { width: .95em; height: .95em; vertical-align: -.12em; }
+.coin { width: .98em; height: .98em; vertical-align: -.12em; }
 .progress {
-  grid-column: 1 / -1; position: relative; height: 14px;
-  border-radius: 99px; background: var(--hud-dark); border: 1px solid #2b3c45; overflow: hidden;
+  grid-column: 1 / -1; position: relative; height: 15px;
+  border-radius: 99px; background: var(--hud-dark);
+  border: 1px solid #69533b; overflow: hidden;
 }
 .progress i {
   position: absolute; inset: 0 auto 0 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: linear-gradient(90deg, #6f9e49, #e3b24b);
   transition: width .35s ease;
 }
 .progress span {
   position: relative; display: block; text-align: center;
-  font-size: .7rem; line-height: 12px; color: var(--paper); letter-spacing: .01em;
+  font-size: .7rem; line-height: 13px; color: #fff8ea; font-weight: 600;
 }
 
-/* Viewport für Zoom & Pan */
+/* Welt-Viewport */
 #viewport {
   position: relative; flex: 1; overflow: hidden;
   touch-action: none; cursor: grab;
-  background: #17242a;
+  background: #27221b;
 }
 #viewport.dragging { cursor: grabbing; }
+#viewport.placing { cursor: crosshair; }
 
 #world {
   position: absolute; left: 0; top: 0;
-  width: 1120px; height: 860px;
+  width: 1280px; height: 960px;
   transform-origin: 0 0;
   will-change: transform;
 }
 
-/* Lichtung, Waldrand und Küste im SVG */
 #terrainSvg {
   position: absolute; inset: 0; width: 100%; height: 100%;
   pointer-events: none;
 }
 
-/* Platzierbare Objekte auf der Lichtung */
 #entities {
   position: relative; width: 100%; height: 100%;
   pointer-events: none;
 }
+
 .entity {
   position: absolute;
-  transform: translate(-50%, -62%);
+  transform: translate(-50%, -68%);
   pointer-events: auto;
   background: none; border: 0; padding: 0;
   display: flex; flex-direction: column; align-items: center;
   transition: filter .25s ease;
 }
-.entity:hover svg.art-svg { filter: brightness(1.05); }
-.entity.picked { filter: drop-shadow(0 0 10px #f0d38a); }
-.entity.off svg.art-svg { filter: saturate(.45) brightness(.9); }
+.entity:hover svg.art-svg { filter: brightness(1.06); }
+.entity.picked { filter: drop-shadow(0 0 12px #ffd875); z-index: 4; }
+.entity.off svg.art-svg { filter: saturate(.55) brightness(.94); }
 
 .entity .tag {
-  margin-top: -4px;
-  max-width: 142px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  padding: 2px 8px; border-radius: 6px;
-  background: #f3eee4e8; color: var(--ink);
-  border: 1px solid #6b787a; font-size: .72rem; font-weight: 600;
-  box-shadow: 0 2px 6px #00000033;
+  margin-top: -6px;
+  max-width: 148px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 2px 9px; border-radius: 7px;
+  background: rgba(247, 239, 224, 0.94); color: var(--ink);
+  border: 1.5px solid #7d6244; font-size: .72rem; font-weight: 700;
+  box-shadow: 0 2px 6px rgba(33, 24, 15, 0.28);
 }
 .entity.hall .tag {
-  background: #e6c67c; border-color: #6b5526; color: #1d2428;
+  background: linear-gradient(180deg, #f3ce76, #dfb052);
+  border-color: #785928; color: #261b0e;
 }
 .entity .badge {
-  position: absolute; top: 4px; right: 6px; z-index: 2;
+  position: absolute; top: 2px; right: 4px; z-index: 2;
   min-width: 22px; height: 22px; padding: 0 5px;
   border-radius: 99px; display: grid; place-items: center;
-  font-size: .74rem; font-weight: 700;
-  background: var(--gold); color: #1a2226; border: 1.5px solid #233036;
-  box-shadow: 0 2px 5px #00000044;
+  font-size: .74rem; font-weight: 800;
+  background: var(--gold); color: #24190c; border: 1.5px solid #4a351b;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
-.entity.done .badge { background: var(--accent-2); color: #fff; }
-.entity.off .badge { background: #dce2e4; color: #47575e; font-size: .66rem; }
+.entity.done .badge { background: #5c9442; color: #fff; }
+.entity.off .badge { background: #e6dcc8; color: #5e4f3e; font-size: .66rem; }
 
-.slot-marker {
-  position: absolute; transform: translate(-50%, -50%);
-  width: 68px; height: 42px; border-radius: 50%;
-  border: 1.5px dashed #f3eee499; background: #ffffff14;
-  pointer-events: auto; transition: background .15s, border-color .15s;
-}
-.slot-marker:hover, .slot-marker.highlight {
-  background: #d9b06140; border-color: #f3eee4; border-style: solid;
-}
-
-/* Wetter- & Licht-Overlay */
+/* Lichtstimmung, Sonnenstrahlen, Nebel & Regen */
 #fxLayer {
   position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden;
 }
+#sunRays {
+  position: absolute; inset: -15%;
+  background: conic-gradient(
+    from 215deg at 18% 12%,
+    transparent 0deg,
+    rgba(255, 224, 150, 0.16) 14deg,
+    transparent 28deg,
+    rgba(255, 214, 130, 0.12) 44deg,
+    transparent 62deg
+  );
+  mix-blend-mode: screen;
+  transition: opacity .9s ease, transform .9s ease;
+}
 #moodTint {
   position: absolute; inset: 0;
-  transition: background .8s ease, opacity .8s ease;
+  transition: background .9s ease, opacity .9s ease;
 }
 #rainCanvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
 
-/* Zoom-Steuerung */
+/* Zoom-Knöpfe */
 .zoom-box {
-  position: fixed; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 5;
+  position: fixed; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 5;
   display: flex; flex-direction: column; gap: 5px;
 }
 .zoom-btn {
   width: 38px; height: 38px; border-radius: 10px;
-  background: #19242ae6; color: var(--paper);
-  border: 1px solid var(--hud-line); font-weight: 700; font-size: 1rem;
+  background: rgba(46, 38, 30, 0.92); color: var(--paper);
+  border: 1.5px solid var(--hud-border); font-weight: 700; font-size: 1rem;
   display: grid; place-items: center; backdrop-filter: blur(6px);
-  box-shadow: 0 3px 10px #00000040;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.35);
 }
 .zoom-btn.reset { font-size: .7rem; }
 
 #buildHint {
-  position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); translate: -50% 0;
-  z-index: 5; max-width: 90%; padding: 6px 14px; border-radius: 99px;
-  background: #141e24ee; color: var(--paper); border: 1px solid var(--gold);
-  font-size: .8rem; backdrop-filter: blur(6px);
+  position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom)); translate: -50% 0;
+  z-index: 5; max-width: 92%; padding: 7px 14px; border-radius: 99px;
+  background: rgba(34, 27, 20, 0.94); color: #fff4dc; border: 1.5px solid var(--gold);
+  font-size: .8rem; font-weight: 600; backdrop-filter: blur(6px);
 }
 
 /* Untere Leiste */
@@ -177,128 +184,126 @@ nav {
   position: relative; z-index: 6;
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
   padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #172228f5, #10181df5);
-  border-top: 1px solid var(--hud-line);
+  background: linear-gradient(180deg, rgba(46, 38, 30, 0.96), rgba(31, 24, 18, 0.98));
+  border-top: 2px solid var(--hud-border);
 }
 nav button {
   display: flex; flex-direction: column; align-items: center;
-  padding: 5px 4px; border-radius: 9px;
-  border: 1px solid #354954; background: var(--paper); color: var(--ink);
-  font-size: .73rem; font-weight: 600;
+  padding: 5px 4px; border-radius: 10px;
+  border: 1.5px solid #8c6d4b; background: var(--paper); color: var(--ink);
+  font-size: .73rem; font-weight: 700;
 }
 nav button b { font-size: 1rem; line-height: 1.2; }
-nav button.on { background: var(--gold); border-color: #7c612b; color: #161e22; }
+nav button.on { background: var(--gold); border-color: #785928; color: #24190c; }
 
 /* Dialog / Sheet */
 #backdrop {
   position: fixed; inset: 0; z-index: 12;
-  background: #0d151999; backdrop-filter: blur(2px);
+  background: rgba(20, 15, 10, 0.65); backdrop-filter: blur(2px);
   display: flex; align-items: flex-end; justify-content: center;
 }
 #sheet {
   position: relative; width: 100%; max-width: 520px; max-height: 88dvh; overflow: auto;
   padding: 20px 16px calc(22px + env(safe-area-inset-bottom));
   background: var(--paper); color: var(--ink);
-  border: 1.5px solid #57676e; border-bottom: 0; border-radius: 18px 18px 0 0;
-  box-shadow: 0 -8px 30px #00000055;
+  border: 2px solid #7d6244; border-bottom: 0; border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 28px rgba(0,0,0,0.45);
 }
 .close {
   position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
-  border-radius: 50%; border: 1px solid #9ea9ab; background: var(--paper-2);
+  border-radius: 50%; border: 1.5px solid #9e8260; background: var(--paper-2);
 }
-h2 { margin: 0 40px 10px 0; font-size: 1.15rem; color: #162126; overflow-wrap: anywhere; }
-h3 { margin: 14px 0 6px; font-size: .92rem; color: #2b3b42; }
+h2 { margin: 0 40px 10px 0; font-size: 1.15rem; color: #24190e; overflow-wrap: anywhere; }
 p { margin: 7px 0; }
 .muted { font-size: .82rem; color: var(--muted); }
-.art-preview { width: 130px; margin: 0 auto 6px; }
+.art-preview { width: 132px; margin: 0 auto 6px; }
 .art-preview svg { width: 100%; overflow: visible; }
 
-label.field { display: block; margin: 11px 0 4px; font-weight: 600; font-size: .88rem; }
-input[type=text], input[type=number], select, textarea {
-  width: 100%; padding: 8px 10px; border-radius: 8px;
-  border: 1px solid #8c999c; background: #fbf9f4;
+label.field { display: block; margin: 11px 0 4px; font-weight: 700; font-size: .88rem; }
+input[type=text], input[type=number], textarea {
+  width: 100%; padding: 8px 10px; border-radius: 9px;
+  border: 1.5px solid #9e8260; background: #fcf8ef;
 }
 input[type=number] { width: 88px; }
-textarea { height: 96px; font: 12px ui-monospace, monospace; }
-input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c999c; border-radius: 7px; background: none; }
+textarea { height: 92px; font: 12px ui-monospace, monospace; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--leaf); }
+input[type=color] { width: 38px; height: 34px; padding: 0; border: 1.5px solid #9e8260; border-radius: 7px; background: none; }
 
 .row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 .row.nowrap { flex-wrap: nowrap; }
 .types {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-  max-height: 220px; overflow: auto; padding-right: 2px;
+  max-height: 224px; overflow: auto; padding-right: 2px;
 }
 .types button {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 5px 4px; border: 1.5px solid #c9c2b4; border-radius: 9px;
-  background: #fbf9f4; font-size: .68rem; font-weight: 600; text-align: center;
+  padding: 5px 4px; border: 1.5px solid #cbb99a; border-radius: 10px;
+  background: #fcf8ef; font-size: .68rem; font-weight: 700; text-align: center;
 }
-.types button svg { width: 46px; height: 46px; overflow: visible; }
-.types button[aria-pressed=true] { border-color: var(--accent); background: #dcebf0; }
+.types button svg { width: 48px; height: 48px; overflow: visible; }
+.types button[aria-pressed=true] { border-color: #785928; background: #f2dfb1; }
 
-.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #67767c; }
-.swatch[aria-pressed=true] { box-shadow: 0 0 0 2.5px #141e24; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #6b553b; }
+.swatch[aria-pressed=true] { box-shadow: 0 0 0 3px #24190e; }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.days button { padding: 7px 0; border-radius: 7px; border: 1px solid #8c999c; background: #fbf9f4; font-size: .82rem; }
-.days button[aria-pressed=true] { background: var(--accent); border-color: #20454f; color: #fff; }
+.days button { padding: 7px 0; border-radius: 8px; border: 1.5px solid #9e8260; background: #fcf8ef; font-size: .82rem; font-weight: 600; }
+.days button[aria-pressed=true] { background: var(--leaf); border-color: #3d6129; color: #fff; }
 
 .btn {
-  padding: 9px 13px; border-radius: 9px; border: 1px solid #8c999c;
-  background: var(--paper-2); font-weight: 600; font-size: .88rem;
+  padding: 9px 13px; border-radius: 10px; border: 1.5px solid #8c6d4b;
+  background: var(--paper-2); font-weight: 700; font-size: .88rem;
 }
-.btn.primary { background: var(--accent); border-color: #224852; color: #fff; }
-.btn.danger { background: var(--warn); border-color: #6b2e24; color: #fff; }
+.btn.primary { background: var(--leaf); border-color: #3d6129; color: #fff; }
+.btn.danger { background: var(--brick); border-color: #69291d; color: #fff; }
 .btn.block { display: block; width: 100%; margin-top: 9px; }
 .btn:disabled { opacity: .45; cursor: default; }
 
 .history { display: flex; gap: 6px; margin: 10px 0; }
 .history span { flex: 1; text-align: center; font-size: .7rem; color: var(--muted); }
-.history i { display: block; height: 18px; margin-bottom: 2px; border-radius: 4px; background: var(--paper-2); }
-.history .yes i { background: var(--accent-2); }
-.history .no i { background: var(--warn); opacity: .65; }
-.history .wait i { border: 1.5px dashed #55656c; }
+.history i { display: block; height: 18px; margin-bottom: 2px; border-radius: 5px; background: var(--paper-2); }
+.history .yes i { background: var(--leaf); }
+.history .no i { background: var(--brick); opacity: .7; }
+.history .wait i { border: 1.5px dashed #6b553b; }
 
 .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .item {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 9px 7px; border-radius: 10px; border: 1px solid #b5aea0; background: #fbf9f4;
+  padding: 9px 7px; border-radius: 11px; border: 1.5px solid #cbb99a; background: #fcf8ef;
 }
-.item svg:not(.coin) { width: 64px; height: 64px; overflow: visible; }
-.list-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #00000014; }
+.item svg:not(.coin) { width: 66px; height: 66px; overflow: visible; }
 
 #toast {
   position: fixed; left: 50%; top: 24%; translate: -50% 0; z-index: 20;
   width: max-content; max-width: 90%; text-align: center;
-  padding: 9px 16px; border-radius: 10px;
-  background: #142026f2; color: var(--paper); border: 1px solid var(--gold);
-  font-weight: 600; font-size: .88rem; opacity: 0; pointer-events: none;
+  padding: 9px 16px; border-radius: 11px;
+  background: rgba(34, 27, 20, 0.95); color: #fff5df; border: 1.5px solid var(--gold);
+  font-weight: 700; font-size: .88rem; opacity: 0; pointer-events: none;
 }
 #toast.show { animation: pop 2.1s ease forwards; }
 
-/* Weltbewegungen: Wind, Wasser, Rauch, Flügel */
-.sway-slow { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 6.5s ease-in-out infinite; }
-.sway-fast { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite; }
-.wave-drift { animation: waveMove 7s ease-in-out infinite; }
-.cloud-drift { animation: cloudMove 48s linear infinite; }
-.smoke { animation: rise 3.2s ease-in-out infinite; }
-.sails { transform-origin: 50px 42px; animation: spin 12s linear infinite; }
-.spark { animation: blink 2.2s ease-in-out infinite; }
-.flame { animation: rise 1.3s ease-in-out infinite; }
+/* Animationen */
+.sway-slow { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 6.2s ease-in-out infinite; }
+.sway-fast { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.2s ease-in-out infinite; }
+.wave-drift { animation: waveMove 6.5s ease-in-out infinite; }
+.cloud-drift { animation: cloudMove 54s linear infinite; }
+.smoke { animation: rise 3.1s ease-in-out infinite; }
+.sails { transform-origin: 50px 42px; animation: spin 11s linear infinite; }
+.spark { animation: blink 2s ease-in-out infinite; }
+.flame { animation: rise 1.25s ease-in-out infinite; }
 
 @keyframes sway {
-  0%, 100% { transform: rotate(calc(var(--wind, 1) * -1.4deg)); }
-  50% { transform: rotate(calc(var(--wind, 1) * 2.1deg)); }
+  0%, 100% { transform: rotate(calc(var(--wind, 1) * -1.6deg)); }
+  50% { transform: rotate(calc(var(--wind, 1) * 2.4deg)); }
 }
 @keyframes waveMove {
-  0%, 100% { transform: translateX(-6px); }
-  50% { transform: translateX(6px); }
+  0%, 100% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
 }
 @keyframes cloudMove {
-  0% { transform: translateX(-180px); }
-  100% { transform: translateX(1260px); }
+  0% { transform: translateX(-220px); }
+  100% { transform: translateX(1420px); }
 }
-@keyframes rise { 50% { translate: 0 -4px; opacity: .35; } }
+@keyframes rise { 50% { translate: 0 -5px; opacity: .35; } }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes pop { 0% { opacity: 0; scale: .92; } 12%, 82% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: -50% -20px; } }
@@ -314,7 +319,7 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
     <h1 id="villageName">Küstenlichtung</h1>
     <div class="subline">
       <span id="dateLabel"></span>
-      <span class="weather-tag" id="weatherLabel">Klarer Wind</span>
+      <span class="weather-pill" id="weatherLabel">Warme Sonne</span>
     </div>
   </div>
   <div class="stats">
@@ -326,46 +331,59 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
 
 <div id="viewport">
   <div id="world">
-    <svg id="terrainSvg" viewBox="0 0 1120 860" aria-hidden="true">
+    <svg id="terrainSvg" viewBox="0 0 1280 960" aria-hidden="true">
       <defs>
-        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#3c6778"/>
-          <stop offset="55%" stop-color="#2d5261"/>
-          <stop offset="100%" stop-color="#1e3a46"/>
+        <linearGradient id="seaWater" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#65a2b0"/>
+          <stop offset="50%" stop-color="#477e8c"/>
+          <stop offset="100%" stop-color="#315d69"/>
         </linearGradient>
-        <radialGradient id="gladeGrad" cx="50%" cy="46%" r="44%">
-          <stop offset="0%" stop-color="#8fa37e"/>
-          <stop offset="68%" stop-color="#7c916c"/>
-          <stop offset="100%" stop-color="#647856"/>
+        <radialGradient id="meadowWarm" cx="50%" cy="45%" r="48%">
+          <stop offset="0%" stop-color="#c6c278"/>
+          <stop offset="52%" stop-color="#9fb36b"/>
+          <stop offset="100%" stop-color="#7c9457"/>
         </radialGradient>
-        <radialGradient id="forestShade" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stop-color="#3a4e3a"/>
-          <stop offset="100%" stop-color="#223124"/>
+        <radialGradient id="forestDeep" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stop-color="#4e6943"/>
+          <stop offset="100%" stop-color="#2c3e29"/>
         </radialGradient>
       </defs>
 
-      <!-- Dunkler Küstenwald ringsum -->
-      <rect width="1120" height="860" fill="url(#forestShade)"/>
+      <!-- Warmer Küstenwald rund um die Lichtung -->
+      <rect width="1280" height="960" fill="url(#forestDeep)"/>
 
-      <!-- Offene Lichtung mit Küstenpfad zum Meer -->
-      <ellipse cx="560" cy="400" rx="430" ry="275" fill="url(#gladeGrad)"/>
-      <path d="M560 565 Q545 645 505 705 Q460 755 370 770 L680 770 Q605 745 585 680 Q575 620 580 565 Z" fill="#c7b99d" opacity=".78"/>
-      <ellipse cx="560" cy="405" rx="145" ry="72" fill="#c7b99d" opacity=".32"/>
+      <!-- Helle, warme Lichtung -->
+      <ellipse cx="640" cy="435" rx="495" ry="305" fill="url(#meadowWarm)"/>
 
-      <!-- Küstenstreifen & Meer im unteren Bereich -->
-      <path d="M0 685 Q240 665 560 682 T1120 676 L1120 860 L0 860 Z" fill="#cbbd9e"/>
-      <path d="M0 712 Q280 698 560 714 T1120 708 L1120 860 L0 860 Z" fill="url(#seaGrad)"/>
-      <path class="wave-drift" d="M40 726 Q180 720 320 728 T620 725 T940 730" fill="none" stroke="#dcebf0" stroke-width="2.2" opacity=".42"/>
-      <path class="wave-drift" style="animation-delay:-3s" d="M120 756 Q310 750 500 758 T880 754 T1080 758" fill="none" stroke="#c8dfe8" stroke-width="1.8" opacity=".28"/>
+      <!-- Sandwege & Dorfplatz wie im isometrischen Vorbild -->
+      <ellipse cx="640" cy="445" rx="220" ry="118" fill="#dec898" opacity=".68"/>
+      <ellipse cx="430" cy="340" rx="115" ry="62" fill="#d3be8e" opacity=".45"/>
+      <ellipse cx="845" cy="365" rx="120" ry="65" fill="#d3be8e" opacity=".45"/>
+      <!-- Geschwungener Küstenweg -->
+      <path d="M90 735 Q360 690 640 715 T1210 695 L1210 755 Q920 775 640 755 T90 785 Z" fill="#e2ce9f"/>
 
-      <!-- Waldrand-Bäume und Küstenfelsen (werden dynamisch mit Wind verknüpft) -->
-      <g id="forestLayer"></g>
+      <!-- Küstensand & helles Ufer -->
+      <path d="M0 745 Q320 718 640 742 T1280 732 L1280 960 L0 960 Z" fill="#e5d4ad"/>
+      <path d="M0 778 Q340 756 640 778 T1280 768 L1280 960 L0 960 Z" fill="#9cc6cf" opacity=".65"/>
+      <path d="M0 788 Q340 766 640 788 T1280 778 L1280 960 L0 960 Z" fill="url(#seaWater)"/>
+
+      <!-- Wellen & Steg-Pfähle -->
+      <path class="wave-drift" d="M50 812 Q220 804 390 814 T740 810 T1150 815" fill="none" stroke="#f4ebd4" stroke-width="2.4" opacity=".48"/>
+      <path class="wave-drift" style="animation-delay:-3.2s" d="M140 855 Q360 846 580 856 T1020 852 T1220 856" fill="none" stroke="#e4f2f5" stroke-width="2" opacity=".32"/>
+      <rect x="615" y="758" width="50" height="72" rx="3" fill="#9e7b56" stroke="#3b2b1b" stroke-width="2"/>
+      <path d="M615 772h50M615 786h50M615 800h50M615 814h50" stroke="#5e452c" stroke-width="1.6"/>
+
+      <!-- Bäume, Büsche & Welt-Details -->
+      <g id="sceneryLayer"></g>
+
+      <!-- Bewegliche Dorfbewohner / Küstengäste -->
+      <g id="walkersLayer"></g>
 
       <!-- Sanfte Wolken -->
-      <g class="cloud-drift" opacity=".22" fill="#f3eee4">
-        <ellipse cx="60" cy="110" rx="68" ry="18"/>
-        <ellipse cx="105" cy="104" rx="44" ry="15"/>
-        <ellipse cx="320" cy="155" rx="82" ry="20"/>
+      <g class="cloud-drift" opacity=".28" fill="#fff6e3">
+        <ellipse cx="90" cy="115" rx="76" ry="20"/>
+        <ellipse cx="142" cy="108" rx="48" ry="16"/>
+        <ellipse cx="410" cy="160" rx="88" ry="22"/>
       </g>
     </svg>
 
@@ -373,6 +391,7 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
   </div>
 
   <div id="fxLayer">
+    <div id="sunRays"></div>
     <div id="moodTint"></div>
     <canvas id="rainCanvas"></canvas>
   </div>
@@ -381,16 +400,16 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
 <div class="zoom-box">
   <button class="zoom-btn" id="zoomIn" title="Hineinzoomen" aria-label="Hineinzoomen">+</button>
   <button class="zoom-btn" id="zoomOut" title="Herauszoomen" aria-label="Herauszoomen">−</button>
-  <button class="zoom-btn reset" id="zoomReset" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen">1:1</button>
+  <button class="zoom-btn reset" id="zoomReset" title="Ansicht zentrieren" aria-label="Ansicht zentrieren">1:1</button>
 </div>
 
-<div id="buildHint" hidden>Tippe ein Gebäude an, dann ein Ziel-Feld oder einen freien Platz.</div>
+<div id="buildHint" hidden>Tippe ein Gebäude/Deko an und klicke dann irgendwo auf der Lichtung zum freien Platzieren.</div>
 
 <nav>
   <button data-action="new"><b>＋</b>Bauen</button>
   <button data-action="shop"><b>🛒</b>Shop</button>
-  <button data-action="weather"><b>🌦</b>Wetter</button>
-  <button data-action="move" id="moveBtn"><b>✥</b>Verschieben</button>
+  <button data-action="coins"><b>🪙</b>Münzen</button>
+  <button data-action="move" id="moveBtn"><b>✥</b>Frei bauen</button>
   <button data-action="menu"><b>☰</b>Menü</button>
 </nav>
 
@@ -403,36 +422,33 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
 <div id="toast" role="status"></div>
 
 <script>
-/* Spielregeln & Gebäudekatalog */
+/* Spielregeln & Gebäude-Auswahl */
 (function (root) {
   'use strict';
   const BUDGET = 1000;
   const LEVELS = [0, 3, 7, 14, 30, 60, 100, 180, 270, 365];
 
-  // Typische Lebensziele + neutrale Sondergebäude für außergewöhnliche Ziele
   const BUILDING_CATALOG = [
-    // Typische Ziele
-    { id: 'eisenhaus', label: 'Kraft & Fitness', group: 'Alltag & Ziele', defaultColor: '#435e6e', hint: /gym|fitness|sport|kraft|hantel|workout/i },
-    { id: 'laufsteg', label: 'Laufen & Ausdauer', group: 'Alltag & Ziele', defaultColor: '#3f6c63', hint: /lauf|jogg|renn|cardio|ausdauer|rad|fahrrad/i },
-    { id: 'lesehaus', label: 'Lesen & Lernen', group: 'Alltag & Ziele', defaultColor: '#7c483d', hint: /les|buch|lern|studi|vokabel|kurs|prüf/i },
-    { id: 'kontor', label: 'Fokus & Arbeit', group: 'Alltag & Ziele', defaultColor: '#374b56', hint: /arbeit|projekt|fokus|deep|code|schreib|plan/i },
-    { id: 'schlafkate', label: 'Schlaf & Erholung', group: 'Alltag & Ziele', defaultColor: '#4e586e', hint: /schlaf|bett|früh|ruhe|abend|handy aus/i },
-    { id: 'kuechenhaus', label: 'Kochen & Ernährung', group: 'Alltag & Ziele', defaultColor: '#8f593c', hint: /koch|back|essen|meal|wasser|trink|gesund|kalori/i },
-    { id: 'speicher', label: 'Finanzen & Ordnung', group: 'Alltag & Ziele', defaultColor: '#5c6b54', hint: /spar|budget|finanz|geld|aufräum|putz|steuer/i },
-    { id: 'musikstube', label: 'Musik & Üben', group: 'Alltag & Ziele', defaultColor: '#6b4e5e', hint: /klavier|gitarre|musik|üben|instrument|song/i },
-    { id: 'gartenkate', label: 'Garten & Natur', group: 'Alltag & Ziele', defaultColor: '#4f6e4b', hint: /garten|pflanz|draußen|spazier|natur|wald/i },
-    // Neutrale / außergewöhnliche Ziele
-    { id: 'observatorium', label: 'Observatorium', group: 'Außergewöhnlich', defaultColor: '#2f4554', hint: /stern|astro|nacht|vision|ziel|fern/i },
-    { id: 'atelier', label: 'Atelier', group: 'Außergewöhnlich', defaultColor: '#755c48', hint: /kunst|mal|design|kreativ|foto|film|schnitt/i },
-    { id: 'archiv', label: 'Archiv', group: 'Außergewöhnlich', defaultColor: '#524b44', hint: /archiv|notiz|journal|tagebuch|wissen|samml/i },
-    { id: 'werkstatt', label: 'Labor & Tüfteln', group: 'Außergewöhnlich', defaultColor: '#46585e', hint: /bau|tüftel|holz|bastel|exp|test|prototyp/i },
-    { id: 'kompassturm', label: 'Kompassturm', group: 'Außergewöhnlich', defaultColor: '#3a5966', hint: /richtung|mut|grenze|neu|abenteuer|reise/i },
-    { id: 'pavillon', label: 'Freier Pavillon', group: 'Außergewöhnlich', defaultColor: '#667368', hint: /geist|medit|atem|gedanke|frei/i }
+    { id: 'eisenhaus', label: 'Kraft & Fitness', group: 'Alltag & Ziele', defaultColor: '#9e4736', hint: /gym|fitness|sport|kraft|hantel|workout/i },
+    { id: 'laufsteg', label: 'Laufen & Ausdauer', group: 'Alltag & Ziele', defaultColor: '#c98a3b', hint: /lauf|jogg|renn|cardio|ausdauer|rad|fahrrad/i },
+    { id: 'lesehaus', label: 'Lesen & Lernen', group: 'Alltag & Ziele', defaultColor: '#8f4334', hint: /les|buch|lern|studi|vokabel|kurs|prüf/i },
+    { id: 'kontor', label: 'Fokus & Arbeit', group: 'Alltag & Ziele', defaultColor: '#4c6d7c', hint: /arbeit|projekt|fokus|deep|code|schreib|plan/i },
+    { id: 'schlafkate', label: 'Schlaf & Erholung', group: 'Alltag & Ziele', defaultColor: '#5d6d82', hint: /schlaf|bett|früh|ruhe|abend/i },
+    { id: 'kuechenhaus', label: 'Kochen & Küche', group: 'Alltag & Ziele', defaultColor: '#b55638', hint: /koch|back|essen|meal|wasser|trink|gesund/i },
+    { id: 'speicher', label: 'Finanzen & Ordnung', group: 'Alltag & Ziele', defaultColor: '#7d8c45', hint: /spar|budget|finanz|geld|aufräum|putz/i },
+    { id: 'musikstube', label: 'Musik & Üben', group: 'Alltag & Ziele', defaultColor: '#8c5443', hint: /klavier|gitarre|musik|üben|instrument|song/i },
+    { id: 'gartenkate', label: 'Garten & Natur', group: 'Alltag & Ziele', defaultColor: '#5c8744', hint: /garten|pflanz|draußen|spazier|natur|wald/i },
+    { id: 'observatorium', label: 'Observatorium', group: 'Außergewöhnlich', defaultColor: '#3f6273', hint: /stern|astro|nacht|vision|ziel|fern/i },
+    { id: 'atelier', label: 'Atelier', group: 'Außergewöhnlich', defaultColor: '#ba733b', hint: /kunst|mal|design|kreativ|foto|film|schnitt/i },
+    { id: 'archiv', label: 'Archiv', group: 'Außergewöhnlich', defaultColor: '#7a5239', hint: /archiv|notiz|journal|tagebuch|wissen|samml/i },
+    { id: 'werkstatt', label: 'Werkstatt & Tüfteln', group: 'Außergewöhnlich', defaultColor: '#945b38', hint: /bau|tüftel|holz|bastel|exp|test|prototyp/i },
+    { id: 'kompassturm', label: 'Kompassturm', group: 'Außergewöhnlich', defaultColor: '#487687', hint: /richtung|mut|grenze|neu|abenteuer|reise/i },
+    { id: 'pavillon', label: 'Freier Pavillon', group: 'Außergewöhnlich', defaultColor: '#9e8547', hint: /geist|medit|atem|gedanke|frei/i }
   ];
 
   const SHOP = [
-    { type: 'blumen', name: 'Strandgras & Disteln', price: 200, level: 1 },
-    { type: 'tanne', name: 'Küstenkiefer', price: 300, level: 1 },
+    { type: 'blumen', name: 'Wiesenblumen', price: 200, level: 1 },
+    { type: 'tanne', name: 'Waldkiefer', price: 300, level: 1 },
     { type: 'laterne', name: 'Hafenlaterne', price: 500, level: 1 },
     { type: 'bank', name: 'Holzbank', price: 800, level: 1 },
     { type: 'feuer', name: 'Feuerstelle', price: 1200, level: 2 },
@@ -442,7 +458,7 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
     { type: 'pokal', name: 'Meistermal', price: 10000, level: 7 }
   ];
 
-  const WEATHER_MODES = ['auto', 'klar', 'wind', 'regen', 'nebel', 'abend'];
+  const WEATHER_STATES = ['sonne', 'gold', 'brise', 'regen', 'nebel'];
 
   const pad = n => String(n).padStart(2, '0');
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -451,10 +467,9 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
   const weekday = key => (toDate(key).getDay() + 6) % 7;
 
   const emptyState = () => ({
-    version: 2,
+    version: 3,
     villageName: 'Küstenlichtung',
     strict: false,
-    weatherMode: 'auto',
     tasks: [],
     history: {},
     best: 0,
@@ -531,10 +546,15 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
 
   const balance = state => gold(state) - state.spent;
 
-  function buy(state, type, level, slot) {
+  function buy(state, type, level, pos) {
     const item = SHOP.find(i => i.type === type);
     if (!item || level < item.level || balance(state) < item.price) return false;
-    state.items.push({ id: 'd' + Date.now().toString(36) + state.items.length, type, slot });
+    state.items.push({
+      id: 'd' + Date.now().toString(36) + state.items.length,
+      type,
+      x: pos?.x ?? 640,
+      y: pos?.y ?? 480
+    });
     state.spent += item.price;
     return true;
   }
@@ -553,36 +573,43 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
     const state = emptyState();
     state.villageName = String(raw.villageName || 'Küstenlichtung').slice(0, 24);
     state.strict = !!raw.strict;
-    state.weatherMode = WEATHER_MODES.includes(raw.weatherMode) ? raw.weatherMode : 'auto';
     state.best = Math.max(0, Math.floor(Number(raw.best) || 0));
     const isKey = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k);
     state.lastSeen = isKey(raw.lastSeen) ? raw.lastSeen : null;
     let left = BUDGET;
-    const slots = new Set();
-    const place = wanted => {
-      let slot = Number.isInteger(wanted) && wanted >= 0 && wanted < 200 ? wanted : 0;
-      while (slots.has(slot)) slot++;
-      slots.add(slot);
-      return slot;
-    };
+
     raw.tasks.slice(0, 60).forEach((t, i) => {
       const reward = Math.max(0, Math.min(left, Math.floor(Number(t.reward) || 0)));
       left -= reward;
-      const slot = place(t.slot);
+      const fx = Number.isFinite(Number(t.x)) ? Math.max(150, Math.min(1130, Number(t.x))) : null;
+      const fy = Number.isFinite(Number(t.y)) ? Math.max(160, Math.min(680, Number(t.y))) : null;
       state.tasks.push({
         id: String(t.id || 't' + i).replace(/[^\w-]/g, ''),
         name: String(t.name || 'Aufgabe').slice(0, 40),
         building: validIds.includes(t.building) ? t.building : validIds[0],
-        color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#435e6e',
+        color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#9e4736',
         days: [...new Set((t.days || []).filter(d => Number.isInteger(d) && d >= 0 && d < 7))],
-        reward, slot,
+        reward,
+        x: fx,
+        y: fy,
+        slot: Number.isInteger(t.slot) ? t.slot : i,
         created: isKey(t.created) ? t.created : dayKey()
       });
     });
+
     state.spent = Math.max(0, Math.floor(Number(raw.spent) || 0));
     (Array.isArray(raw.items) ? raw.items : []).slice(0, 100).forEach((item, i) => {
-      if (SHOP.some(s => s.type === item.type)) state.items.push({ id: 'd' + i + 'x', type: item.type, slot: place(item.slot) });
+      if (SHOP.some(s => s.type === item.type)) {
+        state.items.push({
+          id: 'd' + i + 'x',
+          type: item.type,
+          x: Number.isFinite(Number(item.x)) ? Math.max(150, Math.min(1130, Number(item.x))) : null,
+          y: Number.isFinite(Number(item.y)) ? Math.max(160, Math.min(680, Number(item.y))) : null,
+          slot: Number.isInteger(item.slot) ? item.slot : i
+        });
+      }
     });
+
     for (const [key, rec] of Object.entries(raw.history)) {
       if (!isKey(key) || !rec) continue;
       const done = {};
@@ -593,7 +620,7 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
   }
 
   const api = {
-    BUILDING_CATALOG, SHOP, WEATHER_MODES, balance, buy, sell, BUDGET, LEVELS,
+    BUILDING_CATALOG, SHOP, WEATHER_STATES, balance, buy, sell, BUDGET, LEVELS,
     dayKey, addDays, weekday, emptyState, isDue, dueTasks, syncDay, rollover,
     streak, bestStreak, taskStreak, levelFor, gold, allocated, toggle, sanitize
   };
@@ -601,111 +628,125 @@ input[type=color] { width: 38px; height: 34px; padding: 0; border: 1px solid #8c
   else root.Logic = api;
 })(this);
 
-/* Erwachsene, ruhige SVG-Architektur für Küste & Lichtung */
+/* Plastische 3D-Isometrie im warmen Stil */
 const Art = (() => {
   'use strict';
-  const LINE = '#232e33';
-  const S = `stroke="${LINE}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`;
+  const INK = '#2b2016';
+  const S = `stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`;
 
-  const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${S} ${extra}/>`;
-  const poly = (pts, fill, extra = '') => `<polygon points="${pts}" fill="${fill}" ${S} ${extra}/>`;
-  const circle = (cx, cy, r, fill, extra = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${S} ${extra}/>`;
-  const door = (x, y, w = 11, h = 17) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#47382f" ${S}/>`;
-  const win = (x, y, s = 9) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="1" fill="#cfe0e6" ${S}/>`;
-  const ground = (rx = 36, ry = 10, cx = 50, cy = 86) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1b2620" opacity=".26"/>`;
+  // Hilfsfunktionen für isometrische 3D-Körper (linke & rechte Seite mit Licht/Schatten)
+  const isoBox = (cx, cy, w, d, h, leftCol, rightCol, topCol) => {
+    const hw = w * 0.5, hd = d * 0.42;
+    const pTop = `${cx},${cy - h - hd} ${cx + hw},${cy - h} ${cx},${cy - h + hd} ${cx - hw},${cy - h}`;
+    const pLeft = `${cx - hw},${cy - h} ${cx},${cy - h + hd} ${cx},${cy + hd} ${cx - hw},${cy}`;
+    const pRight = `${cx},${cy - h + hd} ${cx + hw},${cy - h} ${cx + hw},${cy} ${cx},${cy + hd}`;
+    return `<polygon points="${pLeft}" fill="${leftCol}" ${S}/>` +
+           `<polygon points="${pRight}" fill="${rightCol}" ${S}/>` +
+           `<polygon points="${pTop}" fill="${topCol}" ${S}/>`;
+  };
+
+  const isoGableRoof = (cx, cy, h, w, d, roofCol) => {
+    const hw = w * 0.54, hd = d * 0.48, ridgeY = cy - h - hd - 16;
+    const leftSlope = `${cx - hw},${cy - h} ${cx},${ridgeY} ${cx + hw * 0.1},${cy - h + hd * 0.75} ${cx - hw * 0.9},${cy - h + hd * 0.2}`;
+    const rightSlope = `${cx},${ridgeY} ${cx + hw},${cy - h} ${cx + hw * 0.9},${cy - h + hd * 0.2} ${cx + hw * 0.1},${cy - h + hd * 0.75}`;
+    return `<polygon points="${leftSlope}" fill="${roofCol}" ${S}/>` +
+           `<polygon points="${rightSlope}" fill="#d9ad4e" ${S}/>`;
+  };
+
+  const shadow = (rx = 42, ry = 13, cx = 56, cy = 88) =>
+    `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2b2113" opacity=".28"/>`;
+
+  const winIso = (x, y) => `<polygon points="${x},${y} ${x + 7},${y + 3} ${x + 7},${y + 10} ${x},${y + 7}" fill="#ffe599" stroke="${INK}" stroke-width="1.3"/>`;
+  const doorIso = (x, y) => `<polygon points="${x},${y} ${x + 9},${y + 3.5} ${x + 9},${y + 16} ${x},${y + 12.5}" fill="#5c3d28" stroke="${INK}" stroke-width="1.5"/>`;
 
   const DESIGNS = {
-    eisenhaus: c => ground() + rect(18, 52, 64, 34, '#c7c2b8') + poly('12,53 24,35 76,35 88,53', c) +
-      `<path d="M28 24h44M34 17v14M66 17v14" stroke="${LINE}" stroke-width="2.4"/>` + door(44, 68) + win(25, 62) + win(66, 62),
-    laufsteg: c => ground() + rect(20, 50, 60, 36, '#dfd8c8') + poly('14,51 50,27 86,51', c) +
-      `<path d="M32 76h36M58 72l8 4-8 4" fill="none" stroke="#2d5463" stroke-width="2.2"/>` + door(44, 66) + win(27, 58) + win(64, 58),
-    lesehaus: c => ground() + rect(22, 42, 56, 44, '#e6decb') + poly('15,44 50,18 85,44', c) +
-      win(29, 50) + win(62, 50) + win(29, 68) + win(62, 68) + door(45, 68),
-    kontor: c => ground() + rect(20, 44, 60, 42, '#cfd5d8') + poly('15,45 50,22 85,45', c) +
-      rect(27, 52, 18, 10, '#cfe0e6') + rect(55, 52, 18, 10, '#cfe0e6') + door(44, 68, 12, 18),
-    schlafkate: c => ground() + rect(22, 52, 56, 34, '#d8d2c7') + poly('13,54 50,28 87,54', c) +
-      `<path d="M46 41a5 5 0 1 0 6 7a4 4 0 0 1-6-7z" fill="#f3eee4"/>` + door(45, 68) + win(28, 62) + win(63, 62),
-    kuechenhaus: c => ground() + `<g class="smoke" fill="#e5ecee" opacity=".7"><circle cx="69" cy="18" r="4"/><circle cx="74" cy="11" r="3"/></g>` +
-      rect(64, 25, 8, 22, '#8f593c') + rect(20, 50, 60, 36, '#e2d9c8') + poly('14,52 50,28 86,52', c) + door(44, 68) + win(26, 61) + win(64, 61),
-    speicher: c => ground() + rect(21, 46, 58, 40, '#c9c4b8') + poly('15,47 50,23 85,47', c) +
-      `<path d="M50 23v24M35 35h30" stroke="${LINE}" stroke-width="1.5"/>` + door(44, 68) + win(27, 60) + win(64, 60),
-    musikstube: c => ground() + rect(22, 48, 56, 38, '#ded6c5') + poly('15,50 50,25 85,50', c) +
-      `<circle cx="50" cy="60" r="9" fill="#5c4738" ${S}/><circle cx="50" cy="60" r="3.5" fill="#e6decb"/>` + win(27, 58) + win(64, 58),
-    gartenkate: c => ground() + rect(22, 52, 56, 34, '#e3dccb') + poly('14,53 50,29 86,53', c) +
-      circle(22, 74, 9, '#557552') + circle(78, 74, 9, '#557552') + door(45, 68) + win(31, 62) + win(60, 62),
-    observatorium: c => ground() + rect(28, 54, 44, 32, '#c5ccd0') +
-      `<path d="M27 54a23 23 0 0 1 46 0z" fill="${c}" ${S}/>` + `<path d="M50 31v14l14-5" fill="none" stroke="${LINE}" stroke-width="2"/>` + door(45, 69),
-    atelier: c => ground() + rect(20, 48, 60, 38, '#e8e2d5') + poly('15,49 50,20 85,49', c) +
-      rect(28, 55, 44, 14, '#cfe0e6') + `<path d="M50 55v14M39 55v14M61 55v14" stroke="${LINE}" stroke-width="1.2"/>` + door(44, 71, 12, 15),
-    archiv: c => ground() + rect(22, 42, 56, 44, '#c7c0b2') + poly('15,43 50,22 85,43', c) +
-      `<path d="M31 54h12v22H31zM57 54h12v22H57z" fill="#8f8778" ${S}/>` + door(45, 68, 10, 18),
-    werkstatt: c => ground() + rect(18, 48, 64, 38, '#b8b2a6') + poly('12,52 12,41 88,27 88,40', c) +
-      rect(41, 62, 18, 24, '#475257') + circle(69, 64, 7, 'none', `stroke="#3b464b" stroke-width="3" stroke-dasharray="3.5 2"`) + win(24, 60),
-    kompassturm: c => ground() + poly('34,86 40,26 60,26 66,86', '#d8d2c5') +
-      rect(39, 19, 22, 8, '#cfe0e6') + poly('35,20 50,7 65,20', c) +
-      `<circle class="spark" cx="50" cy="23" r="3.5" fill="#e8c67c"/>` + door(45, 70, 10, 16),
-    pavillon: c => ground() + `<path d="M26 52v34M74 52v34M38 52v34M62 52v34" stroke="#47382f" stroke-width="3"/>` +
-      poly('16,53 50,30 84,53', c) + rect(24, 72, 52, 5, '#8f7d68')
+    eisenhaus: c => shadow() + isoBox(56, 82, 46, 36, 24, '#cbb997', '#dfd0b2', '#efe3ca') +
+      isoGableRoof(56, 82, 24, 48, 38, c) + doorIso(44, 67) + winIso(64, 68),
+    laufsteg: c => shadow() + isoBox(56, 82, 44, 34, 22, '#d6c5a5', '#e8dac0', '#f5ebd6') +
+      isoGableRoof(56, 82, 22, 46, 36, c) + `<path d="M36 84h40" stroke="#4f8896" stroke-width="3"/>` + winIso(41, 66),
+    lesehaus: c => shadow() + isoBox(56, 83, 42, 34, 30, '#cbb997', '#dfd0b2', '#efe3ca') +
+      isoGableRoof(56, 83, 30, 44, 36, c) + winIso(38, 60) + winIso(63, 61) + doorIso(45, 68),
+    kontor: c => shadow() + isoBox(56, 83, 48, 36, 28, '#c2b49b', '#d7cbb5', '#ebe2d0') +
+      isoGableRoof(56, 83, 28, 50, 38, c) + winIso(37, 62) + winIso(64, 63) + doorIso(46, 68),
+    schlafkate: c => shadow() + isoBox(56, 82, 44, 36, 20, '#d6c5a5', '#e8dac0', '#f5ebd6') +
+      isoGableRoof(56, 82, 20, 48, 38, c) + `<circle cx="56" cy="40" r="4" fill="#ffe599"/>` + doorIso(45, 67),
+    kuechenhaus: c => shadow() + `<g class="smoke" fill="#f7f2e7" opacity=".78"><circle cx="72" cy="20" r="5"/><circle cx="78" cy="12" r="3.8"/></g>` +
+      isoBox(70, 56, 10, 10, 22, '#8f6547', '#a87a58', '#bfa084') +
+      isoBox(54, 82, 44, 34, 24, '#cbb997', '#dfd0b2', '#efe3ca') +
+      isoGableRoof(54, 82, 24, 46, 36, c) + doorIso(43, 67) + winIso(62, 68),
+    speicher: c => shadow() + isoBox(56, 83, 46, 36, 26, '#c7b593', '#dccba9', '#ede0c4') +
+      isoGableRoof(56, 83, 26, 48, 38, c) + doorIso(45, 68) + winIso(64, 66),
+    musikstube: c => shadow() + isoBox(56, 82, 44, 34, 24, '#d3c2a3', '#e6d8be', '#f4ead6') +
+      isoGableRoof(56, 82, 24, 46, 36, c) + `<circle cx="66" cy="69" r="5" fill="#784f32" stroke="${INK}" stroke-width="1.4"/>` + doorIso(43, 67),
+    gartenkate: c => shadow() + isoBox(56, 82, 44, 34, 22, '#d4c4a5', '#e7d9bf', '#f5ebd6') +
+      isoGableRoof(56, 82, 22, 46, 36, c) + `<circle cx="31" cy="82" r="8" fill="#5e8c45" stroke="${INK}" stroke-width="1.5"/>` + `<circle cx="80" cy="81" r="7" fill="#6f9e49" stroke="${INK}" stroke-width="1.5"/>` + doorIso(46, 67),
+    observatorium: c => shadow() + isoBox(56, 83, 36, 32, 24, '#c7b89e', '#dccfb8', '#ece2cf') +
+      `<path d="M38 59a18 16 0 0 1 36 0z" fill="${c}" ${S}/>` + `<path d="M56 44l13-6" stroke="${INK}" stroke-width="2.2"/>` + doorIso(46, 68),
+    atelier: c => shadow() + isoBox(56, 83, 46, 34, 25, '#d8c8aa', '#eadcc2', '#f7eee0') +
+      isoGableRoof(56, 83, 25, 48, 36, c) + winIso(38, 63) + winIso(64, 64) + doorIso(46, 68),
+    archiv: c => shadow() + isoBox(56, 83, 44, 34, 29, '#c2b295', '#d6c7ab', '#e8dcc6') +
+      isoGableRoof(56, 83, 29, 46, 36, c) + doorIso(45, 68) + winIso(63, 64),
+    werkstatt: c => shadow() + isoBox(56, 82, 48, 36, 24, '#baa98c', '#cfc0a5', '#e3d6be') +
+      isoGableRoof(56, 82, 24, 50, 38, c) + `<circle cx="70" cy="70" r="6" fill="none" stroke="#453626" stroke-width="2.6" stroke-dasharray="3 2"/>` + doorIso(43, 67),
+    kompassturm: c => shadow() + isoBox(56, 84, 28, 28, 42, '#cbb997', '#dfd0b2', '#efe3ca') +
+      isoGableRoof(56, 42, 6, 34, 34, c) + `<circle class="spark" cx="56" cy="34" r="3.5" fill="#ffe599"/>` + doorIso(47, 69),
+    pavillon: c => shadow() + `<path d="M36 58v24M76 58v24M44 63v23M68 63v23" stroke="#5c3d28" stroke-width="2.6"/>` +
+      isoGableRoof(56, 58, 4, 48, 38, c) + `<ellipse cx="56" cy="83" rx="26" ry="8" fill="#d9c6a3" stroke="${INK}" stroke-width="1.5"/>`
   };
 
   function building(type, color) {
     const fn = DESIGNS[type] || DESIGNS.eisenhaus;
-    return `<svg class="art-svg" width="116" height="104" viewBox="0 0 100 100" aria-hidden="true">${fn(color || '#435e6e')}</svg>`;
+    return `<svg class="art-svg" width="124" height="108" viewBox="0 0 112 98" aria-hidden="true">${fn(color || '#9e4736')}</svg>`;
   }
 
   function townhall(level) {
-    const w = Math.min(54 + level * 3.2, 78);
-    const h = 34 + (level >= 4 ? 10 : 0) + (level >= 7 ? 6 : 0);
-    const x = 70 - w / 2, y = 112 - h, peak = y - 26;
-    const roofCol = level >= 8 ? '#314957' : level >= 5 ? '#3c5a68' : '#586669';
-    let s = ground(44 + level * 1.8, 12, 70, 113);
-    if (level >= 6) {
-      s += rect(x - 16, y + 10, 16, h - 10, '#c9c3b6') + poly(`${x - 19},${y + 11} ${x - 8},${y - 8} ${x},${y + 11}`, roofCol);
-      s += rect(x + w, y + 10, 16, h - 10, '#c9c3b6') + poly(`${x + w},${y + 11} ${x + w + 8},${y - 8} ${x + w + 19},${y + 11}`, roofCol);
-    }
-    s += rect(x, y, w, h, '#e4ddd0');
-    s += poly(`${x - 7},${y + 2} 70,${peak} ${x + w + 7},${y + 2}`, roofCol);
-    if (level >= 2) s += `<path d="M70 ${peak}v-14" stroke="${LINE}" stroke-width="2"/><path d="M70 ${peak - 14}l14 4-14 4.5z" fill="#9e4b3c" ${S}/>`;
-    s += door(64, 90, 12, 22) + win(x + 8, 92) + win(x + w - 17, 92);
-    if (level >= 4) s += win(x + 10, y + 8) + win(65.5, y + 8) + win(x + w - 19, y + 8);
-    return `<svg class="art-svg" width="148" height="128" viewBox="0 -10 140 130" aria-hidden="true">${s}</svg>`;
+    const w = Math.min(54 + level * 3.5, 80);
+    const h = 28 + (level >= 4 ? 8 : 0) + (level >= 7 ? 6 : 0);
+    const roofCol = level >= 8 ? '#8f4334' : level >= 5 ? '#9e4736' : '#b55638';
+    let s = shadow(50, 15, 68, 108);
+    s += isoBox(68, 100, w, 44, h, '#d6c5a5', '#e8dac0', '#f5ebd6');
+    s += isoGableRoof(68, 100, h, w + 6, 46, roofCol);
+    if (level >= 2) s += `<path d="M68 ${72 - h}v-14" stroke="${INK}" stroke-width="2.2"/><path d="M68 ${58 - h}l15 4-15 5z" fill="#e3b24b" stroke="${INK}" stroke-width="1.5"/>`;
+    s += doorIso(58, 84) + winIso(76, 85);
+    if (level >= 4) s += winIso(46, 68) + winIso(64, 69) + winIso(82, 70);
+    return `<svg class="art-svg" width="156" height="132" viewBox="0 -8 136 124" aria-hidden="true">${s}</svg>`;
   }
 
   const ITEMS = {
-    blumen: ground(28, 7) + rect(22, 72, 56, 12, '#736251', 'rx="3"') + [[32,68,'#9cb6c2'],[46,65,'#f3eee4'],[60,68,'#cfa355'],[72,66,'#8fa68b']].map(([x,y,f]) => circle(x,y,4.5,f)).join(''),
-    tanne: ground(22, 6) + rect(47, 70, 6, 16, '#47382f') + poly('50,36 73,74 27,74', '#355246') + poly('50,22 69,56 31,56', '#3f6153') + poly('50,10 64,38 36,38', '#497060'),
-    laterne: ground(18, 5) + rect(48, 36, 4, 50, '#273136') + `<circle class="spark" cx="50" cy="27" r="14" fill="#e8c67c" opacity=".35"/>` + rect(43, 19, 14, 16, '#e8c67c', 'rx="2"') + poly('40,20 50,11 60,20', '#273136'),
-    bank: ground(30, 7) + `<path d="M26 86V68M74 86V68" stroke="${LINE}" stroke-width="3.5"/>` + rect(20, 50, 60, 8, '#96826c') + rect(17, 67, 66, 7, '#ad9880'),
-    feuer: ground(24, 6) + `<path d="M30 84L70 73M32 73L72 84" stroke="#47382f" stroke-width="6"/>` + `<g class="flame"><path d="M50 40q18 18 10 29q-10 8-20 0q-7-10 4-18q0 8 5 7q-4-8 1-18z" fill="#b86637" ${S}/></g>`,
-    teich: `<ellipse cx="50" cy="72" rx="38" ry="15" fill="#4f7b8c" ${S}/>` + `<path d="M24 74q10-4 20 0M52 78q12-3 22 1" fill="none" stroke="#c8dfe8" stroke-width="1.5"/>`,
-    katze: ground(20, 6) + `<path d="M64 82q16 0 12-18" fill="none" stroke="#535e63" stroke-width="5"/>` + `<ellipse cx="50" cy="70" rx="16" ry="15" fill="#535e63" ${S}/>` + poly('37,43 38,24 49,34', '#535e63') + poly('63,43 62,24 51,34', '#535e63') + circle(50, 46, 14, '#535e63'),
-    fontaene: ground(32, 8) + rect(22, 68, 56, 18, '#b5b8b4') + `<ellipse cx="50" cy="68" rx="28" ry="6.5" fill="#4f7b8c" ${S}/>` + rect(46, 44, 8, 24, '#c7ccd0') + `<path class="flame" d="M50 40V22M50 24q-13 0-15 18M50 24q13 0 15 18" fill="none" stroke="#c8dfe8" stroke-width="2.8"/>`,
-    pokal: ground(24, 7) + rect(32, 66, 36, 20, '#c7ccd0') + `<path d="M36 27H25q0 17 15 19M64 27h11q0 17-15 19" fill="none" stroke="#a6823a" stroke-width="4.5"/>` + `<path d="M35 21h30v9q-2 19-15 21q-13-2-15-21z" fill="#cfa355" ${S}/>`
+    blumen: shadow(28, 8) + `<circle cx="42" cy="80" r="6" fill="#e8c35a" stroke="${INK}" stroke-width="1.4"/><circle cx="56" cy="77" r="7" fill="#fff7e3" stroke="${INK}" stroke-width="1.4"/><circle cx="70" cy="81" r="6" fill="#d97b54" stroke="${INK}" stroke-width="1.4"/>`,
+    tanne: shadow(24, 7) + isoBox(56, 84, 8, 8, 10, '#6e4c32', '#875f40', '#9e7250') +
+      `<polygon points="56,36 34,76 78,76" fill="#4f7a3c" ${S}/><polygon points="56,22 38,56 74,56" fill="#63944c" ${S}/>`,
+    laterne: shadow(18, 6) + `<path d="M56 84V40" stroke="#3d2f22" stroke-width="3.5"/><circle class="spark" cx="56" cy="32" r="14" fill="#ffe599" opacity=".4"/><polygon points="50,24 62,24 60,37 52,37" fill="#ffe599" stroke="${INK}" stroke-width="1.5"/>`,
+    bank: shadow(30, 8) + isoBox(56, 82, 38, 16, 8, '#9e7850', '#b88e62', '#cfa476'),
+    feuer: shadow(26, 8) + `<path d="M44 84l24-8M46 76l24 8" stroke="#6e4c32" stroke-width="5" stroke-linecap="round"/><g class="flame"><path d="M56 44q16 16 9 26q-9 7-18 0q-7-9 3-16q0 7 5 6q-4-7 1-16z" fill="#e87a38" stroke="${INK}" stroke-width="1.5"/></g>`,
+    teich: `<ellipse cx="56" cy="80" rx="38" ry="14" fill="#5a94a3" stroke="${INK}" stroke-width="1.8"/><path d="M34 81q10-3 18 0M62 84q10-2 18 1" fill="none" stroke="#e4f5f8" stroke-width="1.5"/>`,
+    katze: shadow(20, 6) + `<path d="M68 83q15 0 11-16" fill="none" stroke="#8f623d" stroke-width="4.5" stroke-linecap="round"/><circle cx="56" cy="74" r="11" fill="#a8764c" stroke="${INK}" stroke-width="1.6"/><circle cx="56" cy="59" r="9" fill="#a8764c" stroke="${INK}" stroke-width="1.6"/>`,
+    fontaene: shadow(32, 9) + isoBox(56, 83, 42, 30, 12, '#c7b89e', '#dccfb8', '#5a94a3') + `<path class="flame" d="M56 66V46M56 48q-12 0-14 16M56 48q12 0 14 16" fill="none" stroke="#e4f5f8" stroke-width="2.6"/>`,
+    pokal: shadow(24, 7) + isoBox(56, 84, 28, 22, 10, '#c7b89e', '#dccfb8', '#ece2cf') + `<path d="M44 42h24l-3 22q-9 8-18 0z" fill="#e3b24b" stroke="${INK}" stroke-width="1.6"/>`
   };
-  const item = type => `<svg class="art-svg" width="104" height="96" viewBox="0 0 100 100" aria-hidden="true">${ITEMS[type] || ''}</svg>`;
-  const coin = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#cfa355" stroke="#7d6028" stroke-width="1.8"/><path d="M10 5.5v9" stroke="#7d6028" stroke-width="2" stroke-linecap="round"/></svg>';
+  const item = type => `<svg class="art-svg" width="112" height="98" viewBox="0 0 112 98" aria-hidden="true">${ITEMS[type] || ''}</svg>`;
+  const coin = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#e3b24b" stroke="#7d591e" stroke-width="1.8"/><path d="M10 5.5v9" stroke="#7d591e" stroke-width="2" stroke-linecap="round"/></svg>';
 
   return { building, townhall, item, coin };
 })();
 
-/* Welt-Koordinaten: Rathaus in der Mitte der Lichtung, 16 Bauplätze drumherum */
+/* Welt-Steuerung: freie Platzierung, automatischer Wetterwechsel, Details & Bewohner */
 (() => {
   'use strict';
   const L = Logic;
-  const KEY = 'tagwerk_glade_v1';
+  const KEY = 'tagwerk_isoglade_v1';
   const CATALOG = L.BUILDING_CATALOG;
   const VALID_IDS = CATALOG.map(b => b.id);
-  const COLORS = ['#435e6e', '#7c483d', '#4f6e4b', '#4e586e', '#8f593c', '#2f4554'];
+  const COLORS = ['#9e4736', '#c98a3b', '#5c8744', '#4c6d7c', '#7a5239', '#8f4334'];
   const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
-  // Feste Koordinaten auf der 1120x860 Lichtung (Slot 0..15)
-  const PLOTS = [
-    { x: 420, y: 315 }, { x: 700, y: 315 }, { x: 390, y: 445 }, { x: 730, y: 445 },
-    { x: 560, y: 245 }, { x: 265, y: 375 }, { x: 855, y: 375 }, { x: 455, y: 535 },
-    { x: 665, y: 535 }, { x: 255, y: 505 }, { x: 865, y: 505 }, { x: 560, y: 590 },
-    { x: 330, y: 235 }, { x: 790, y: 235 }, { x: 185, y: 435 }, { x: 935, y: 435 }
+  // Fallback-Positionen nur für ältere Spielstände ohne x/y
+  const FALLBACK_COORDS = [
+    { x: 475, y: 340 }, { x: 805, y: 345 }, { x: 445, y: 485 }, { x: 830, y: 490 },
+    { x: 640, y: 270 }, { x: 315, y: 410 }, { x: 965, y: 415 }, { x: 525, y: 575 },
+    { x: 755, y: 580 }, { x: 300, y: 540 }, { x: 980, y: 545 }, { x: 640, y: 635 }
   ];
-  const HALL_POS = { x: 560, y: 405 };
+  const HALL_POS = { x: 640, y: 445 };
 
   const $ = sel => document.querySelector(sel);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -714,24 +755,33 @@ const Art = (() => {
   let state = load();
   let moving = false, picked = null, warned = false;
 
-  // Zoom & Pan Zustand
+  // Viewport & Zoom
   const viewport = $('#viewport');
   const world = $('#world');
   let scale = 1, panX = 0, panY = 0;
   let dragging = false, dragMoved = false, startX = 0, startY = 0, originX = 0, originY = 0;
   let pinchStartDist = 0, pinchStartScale = 1;
 
-  // Wetter-Zustand
-  let currentWeather = 'klar';
-  let windStrength = 1;
+  // Zufälliges Wetter & Licht
+  let weatherIndex = Math.floor(Math.random() * L.WEATHER_STATES.length);
+  let windFactor = 1.2;
   const rainCanvas = $('#rainCanvas');
   const rainCtx = rainCanvas.getContext('2d');
   let drops = [];
 
+  // Kleine Figuren, die sich über die Lichtung bewegen
+  const walkers = [
+    { x: 520, y: 470, vx: 0.35, vy: 0.14, col: '#9e4736' },
+    { x: 760, y: 450, vx: -0.3, vy: 0.16, col: '#4c6d7c' },
+    { x: 610, y: 695, vx: 0.42, vy: -0.05, col: '#c98a3b' }
+  ];
+
   $('#coinIcon').innerHTML = Art.coin;
-  buildForest();
+  buildScenery();
   initRain();
-  requestAnimationFrame(animateLoop);
+  applyRandomWeather();
+  setInterval(applyRandomWeather, 45000); // Wechselt alle 45 Sekunden zufällig
+  requestAnimationFrame(frameLoop);
 
   function load() {
     let raw = null;
@@ -745,7 +795,7 @@ const Art = (() => {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (_) { if (!warned) { warned = true; toast('Speichern nicht möglich'); } }
   }
-  function commit() { L.syncDay(state, today); save(); render(); applyWeather(); }
+  function commit() { L.syncDay(state, today); save(); render(); }
 
   const streak = () => L.streak(state, today);
   const level = () => L.levelFor(state.strict ? streak() : L.bestStreak(state, today));
@@ -758,112 +808,143 @@ const Art = (() => {
   const doneToday = id => state.history[today]?.done[id] !== undefined;
   const daysText = days => days.length === 7 ? 'Täglich' : days.slice().sort().map(d => DAYS[d]).join(', ');
 
-  function freeSlot() {
-    const used = new Set(things().map(t => t.slot));
-    for (let i = 0; i < PLOTS.length; i++) if (!used.has(i)) return i;
-    let s = PLOTS.length; while (used.has(s)) s++;
-    return s;
+  function posOf(obj) {
+    if (Number.isFinite(obj.x) && Number.isFinite(obj.y)) return { x: obj.x, y: obj.y };
+    const idx = Math.max(0, obj.slot || 0);
+    if (idx < FALLBACK_COORDS.length) return FALLBACK_COORDS[idx];
+    const a = idx * 0.85;
+    return { x: 640 + Math.cos(a) * 330, y: 435 + Math.sin(a) * 185 };
   }
 
-  function plotCoord(slot) {
-    if (slot < PLOTS.length) return PLOTS[slot];
-    const extra = slot - PLOTS.length;
-    const angle = (extra * 0.9) + 0.3;
+  function nextFreeCoord() {
+    const used = new Set(things().map(t => t.slot));
+    for (let i = 0; i < FALLBACK_COORDS.length; i++) {
+      if (!used.has(i)) return { ...FALLBACK_COORDS[i], slot: i };
+    }
+    const angle = (things().length * 0.72) + 0.4;
     return {
-      x: 560 + Math.cos(angle) * 340,
-      y: 390 + Math.sin(angle) * 190
+      x: Math.round(640 + Math.cos(angle) * 310),
+      y: Math.round(435 + Math.sin(angle) * 165),
+      slot: things().length + 12
     };
   }
 
-  /* Wald- und Küsten-Details im SVG erzeugen */
-  function buildForest() {
-    const layer = $('#forestLayer');
+  /* Viele 3D-Details: Waldbäume, Sträucher, Holzzäune, Fässer, Schilf am Ufer */
+  function buildScenery() {
+    const layer = $('#sceneryLayer');
     let out = '';
-    const treeCount = 42;
-    for (let i = 0; i < treeCount; i++) {
-      const angle = (i / treeCount) * Math.PI * 2;
-      // Ovale Lichtung aussparen, unten zum Meer öffnen
-      const rx = 445 + ((i * 37) % 55);
-      const ry = 285 + ((i * 29) % 42);
-      const tx = 560 + Math.cos(angle) * rx;
-      const ty = 395 + Math.sin(angle) * ry;
-      if (ty > 675) continue;
-      const swayClass = i % 3 === 0 ? 'sway-fast' : 'sway-slow';
-      const delay = `${(i * 0.37) % 5}s`;
-      const scaleT = 0.82 + ((i * 19) % 35) / 100;
-      const isPine = i % 2 === 0;
-      if (isPine) {
-        out += `<g class="${swayClass}" style="animation-delay:-${delay}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${scaleT.toFixed(2)})">
-          <ellipse cx="0" cy="14" rx="18" ry="5" fill="#131c16" opacity=".28"/>
-          <rect x="-3" y="4" width="6" height="10" fill="#46362c"/>
-          <polygon points="0,-28 -16,5 16,5" fill="#2c4534" stroke="#18241c" stroke-width="1.5"/>
-          <polygon points="0,-16 -14,10 14,10" fill="#375440" stroke="#18241c" stroke-width="1.5"/>
+
+    // Dichter Kranz aus Laub- und Nadelbäumen rund um die Lichtung (unten zur Küste offen)
+    for (let i = 0; i < 52; i++) {
+      const t = (i / 52) * Math.PI * 2;
+      const rx = 505 + ((i * 41) % 68);
+      const ry = 315 + ((i * 29) % 46);
+      const x = 640 + Math.cos(t) * rx;
+      const y = 430 + Math.sin(t) * ry;
+      if (y > 720) continue;
+      const sway = i % 3 === 0 ? 'sway-fast' : 'sway-slow';
+      const sc = (0.85 + ((i * 17) % 36) / 100).toFixed(2);
+      const delay = `-${((i * 0.43) % 5).toFixed(1)}s`;
+      if (i % 2 === 0) {
+        out += `<g class="${sway}" style="animation-delay:${delay}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})">
+          <ellipse cx="0" cy="14" rx="18" ry="6" fill="#211a12" opacity=".28"/>
+          <rect x="-3" y="2" width="6" height="12" fill="#5e412a"/>
+          <polygon points="0,-30 -16,4 16,4" fill="#3a5e34" stroke="#222b1e" stroke-width="1.6"/>
+          <polygon points="0,-17 -14,10 14,10" fill="#4b7542" stroke="#222b1e" stroke-width="1.6"/>
         </g>`;
       } else {
-        out += `<g class="${swayClass}" style="animation-delay:-${delay}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${scaleT.toFixed(2)})">
-          <ellipse cx="0" cy="14" rx="17" ry="5" fill="#131c16" opacity=".25"/>
-          <rect x="-2.5" y="2" width="5" height="12" fill="#4f3d31"/>
-          <circle cx="0" cy="-7" r="15" fill="#3e5c42" stroke="#18241c" stroke-width="1.5"/>
-          <circle cx="-6" cy="-10" r="8" fill="#4e6e50" opacity=".7"/>
+        out += `<g class="${sway}" style="animation-delay:${delay}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})">
+          <ellipse cx="0" cy="14" rx="17" ry="6" fill="#211a12" opacity=".25"/>
+          <rect x="-2.5" y="1" width="5" height="13" fill="#69482e"/>
+          <circle cx="0" cy="-9" r="15" fill="#5c8744" stroke="#222b1e" stroke-width="1.6"/>
+          <circle cx="-6" cy="-12" r="8" fill="#7aa658" opacity=".75"/>
         </g>`;
       }
     }
-    // Küstenfelsen am Übergang zum Wasser
-    [[165, 705, 22], [875, 702, 26], [965, 718, 18]].forEach(([rx, ry, r]) => {
-      out += `<ellipse cx="${rx}" cy="${ry}" rx="${r}" ry="${r * 0.55}" fill="#6f787a" stroke="#232e33" stroke-width="1.6"/>`;
-    });
+
+    // Kleine Sträucher, Holzfässer & Zäune auf der Lichtung für Tiefe
+    const props = [
+      { x: 375, y: 315, kind: 'bush' }, { x: 905, y: 325, kind: 'bush' },
+      { x: 360, y: 535, kind: 'barrel' }, { x: 915, y: 525, kind: 'barrel' },
+      { x: 505, y: 635, kind: 'bush' }, { x: 775, y: 635, kind: 'barrel' },
+      { x: 235, y: 745, kind: 'reed' }, { x: 430, y: 752, kind: 'reed' },
+      { x: 850, y: 748, kind: 'reed' }, { x: 1030, y: 742, kind: 'reed' }
+    ];
+    for (const p of props) {
+      if (p.kind === 'bush') {
+        out += `<g class="sway-slow" transform="translate(${p.x},${p.y})">
+          <ellipse cx="0" cy="7" rx="13" ry="4.5" fill="#211a12" opacity=".22"/>
+          <circle cx="-5" cy="1" r="8" fill="#669148" stroke="#252e20" stroke-width="1.4"/>
+          <circle cx="6" cy="2" r="7" fill="#7aa658" stroke="#252e20" stroke-width="1.4"/>
+        </g>`;
+      } else if (p.kind === 'barrel') {
+        out += `<g transform="translate(${p.x},${p.y})">
+          <ellipse cx="0" cy="8" rx="11" ry="4" fill="#211a12" opacity=".25"/>
+          <rect x="-6" y="-5" width="12" height="13" rx="2" fill="#9c6b43" stroke="#2b1e14" stroke-width="1.5"/>
+          <line x1="-6" y1="-1" x2="6" y2="-1" stroke="#3d2b1d" stroke-width="1.3"/>
+          <line x1="-6" y1="4" x2="6" y2="4" stroke="#3d2b1d" stroke-width="1.3"/>
+        </g>`;
+      } else {
+        out += `<g class="sway-fast" transform="translate(${p.x},${p.y})">
+          <path d="M-6 6L-9-8M0 6L0-11M6 6L9-7" stroke="#5b7d45" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-11" rx="2" ry="4" fill="#8f6b3e"/>
+        </g>`;
+      }
+    }
+
     layer.innerHTML = out;
   }
 
-  /* Wetter & Naturreaktion */
-  function resolveWeather() {
-    if (state.weatherMode !== 'auto') return state.weatherMode;
-    const hr = new Date().getHours();
-    const dayNum = Number(today.split('-')[2]);
-    if (hr >= 19 || hr < 6) return 'abend';
-    const cycle = ['klar', 'wind', 'nebel', 'regen', 'klar'];
-    return cycle[dayNum % cycle.length];
-  }
+  /* Zufälliger Wetterwechsel ohne manuelle Erzwingung */
+  function applyRandomWeather() {
+    let next = Math.floor(Math.random() * L.WEATHER_STATES.length);
+    if (next === weatherIndex) next = (next + 1) % L.WEATHER_STATES.length;
+    weatherIndex = next;
+    const mode = L.WEATHER_STATES[weatherIndex];
 
-  function applyWeather() {
-    currentWeather = resolveWeather();
     const tint = $('#moodTint');
-    const tag = $('#weatherLabel');
+    const rays = $('#sunRays');
+    const label = $('#weatherLabel');
 
-    if (currentWeather === 'wind') {
-      windStrength = 2.2;
-      tint.style.background = '#7ea1ad';
-      tint.style.opacity = '0.14';
-      tag.textContent = 'Frischer Küstenwind';
-    } else if (currentWeather === 'regen') {
-      windStrength = 1.7;
-      tint.style.background = '#1b2c36';
-      tint.style.opacity = '0.32';
-      tag.textContent = 'Küstenregen';
-    } else if (currentWeather === 'nebel') {
-      windStrength = 0.7;
-      tint.style.background = '#cfd8dc';
-      tint.style.opacity = '0.26';
-      tag.textContent = 'Seenebel';
-    } else if (currentWeather === 'abend') {
-      windStrength = 0.9;
-      tint.style.background = '#2b2438';
-      tint.style.opacity = '0.34';
-      tag.textContent = 'Dämmerung';
+    if (mode === 'gold') {
+      windFactor = 1.3;
+      tint.style.background = 'linear-gradient(180deg, rgba(242, 168, 75, 0.24), rgba(186, 104, 48, 0.18))';
+      tint.style.opacity = '1';
+      rays.style.opacity = '0.95';
+      label.textContent = 'Abendgold';
+    } else if (mode === 'brise') {
+      windFactor = 2.4;
+      tint.style.background = 'rgba(138, 194, 204, 0.14)';
+      tint.style.opacity = '1';
+      rays.style.opacity = '0.6';
+      label.textContent = 'Frische Brise';
+    } else if (mode === 'regen') {
+      windFactor = 1.8;
+      tint.style.background = 'rgba(42, 62, 74, 0.34)';
+      tint.style.opacity = '1';
+      rays.style.opacity = '0';
+      label.textContent = 'Landregen';
+    } else if (mode === 'nebel') {
+      windFactor = 0.8;
+      tint.style.background = 'rgba(235, 226, 205, 0.28)';
+      tint.style.opacity = '1';
+      rays.style.opacity = '0.25';
+      label.textContent = 'Küstennebel';
     } else {
-      windStrength = 1.1;
-      tint.style.background = '#e8cfa0';
-      tint.style.opacity = '0.08';
-      tag.textContent = 'Klarer Himmel';
+      windFactor = 1.2;
+      tint.style.background = 'rgba(255, 224, 150, 0.12)';
+      tint.style.opacity = '1';
+      rays.style.opacity = '0.85';
+      label.textContent = 'Warme Sonne';
     }
-    document.documentElement.style.setProperty('--wind', String(windStrength));
+    document.documentElement.style.setProperty('--wind', String(windFactor));
   }
 
   function initRain() {
     const resize = () => {
       rainCanvas.width = viewport.clientWidth;
       rainCanvas.height = viewport.clientHeight;
-      drops = Array.from({ length: 75 }, () => ({
+      drops = Array.from({ length: 85 }, () => ({
         x: Math.random() * rainCanvas.width,
         y: Math.random() * rainCanvas.height,
         len: 10 + Math.random() * 12,
@@ -874,11 +955,12 @@ const Art = (() => {
     window.addEventListener('resize', resize);
   }
 
-  function animateLoop() {
+  function frameLoop() {
+    // Regen zeichnen, wenn aktuelles Zufallswetter 'regen' ist
     rainCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
-    if (currentWeather === 'regen') {
-      rainCtx.strokeStyle = 'rgba(214, 234, 242, 0.42)';
-      rainCtx.lineWidth = 1.2;
+    if (L.WEATHER_STATES[weatherIndex] === 'regen') {
+      rainCtx.strokeStyle = 'rgba(244, 240, 228, 0.45)';
+      rainCtx.lineWidth = 1.25;
       rainCtx.beginPath();
       for (const d of drops) {
         rainCtx.moveTo(d.x, d.y);
@@ -892,13 +974,32 @@ const Art = (() => {
       }
       rainCtx.stroke();
     }
-    requestAnimationFrame(animateLoop);
+
+    // Kleine wandernde Dorfbewohner aktualisieren
+    const wLayer = $('#walkersLayer');
+    if (wLayer) {
+      let wHtml = '';
+      for (const w of walkers) {
+        w.x += w.vx;
+        w.y += w.vy;
+        if (w.x < 320 || w.x > 960) w.vx *= -1;
+        if (w.y < 330 || w.y > 715) w.vy *= -1;
+        wHtml += `<g transform="translate(${w.x.toFixed(1)},${w.y.toFixed(1)})">
+          <ellipse cx="0" cy="7" rx="6" ry="2.5" fill="#211a12" opacity=".25"/>
+          <rect x="-3" y="-3" width="6" height="8" rx="2" fill="${w.col}" stroke="#261d14" stroke-width="1.2"/>
+          <circle cx="0" cy="-6.5" r="3.2" fill="#f2d2ab" stroke="#261d14" stroke-width="1.2"/>
+        </g>`;
+      }
+      wLayer.innerHTML = wHtml;
+    }
+
+    requestAnimationFrame(frameLoop);
   }
 
   /* Zoom & Pan */
   function clampPan() {
     const vw = viewport.clientWidth, vh = viewport.clientHeight;
-    const ww = 1120 * scale, wh = 860 * scale;
+    const ww = 1280 * scale, wh = 960 * scale;
     const minX = Math.min(0, vw - ww - 40);
     const minY = Math.min(0, vh - wh - 40);
     panX = Math.max(minX - 60, Math.min(60, panX));
@@ -911,7 +1012,7 @@ const Art = (() => {
   }
 
   function setZoom(nextScale, pivotX, pivotY) {
-    const clamped = Math.max(0.55, Math.min(2.1, nextScale));
+    const clamped = Math.max(0.5, Math.min(2.2, nextScale));
     const px = pivotX ?? viewport.clientWidth / 2;
     const py = pivotY ?? viewport.clientHeight / 2;
     const wx = (px - panX) / scale;
@@ -924,9 +1025,9 @@ const Art = (() => {
 
   function centerVillage() {
     const vw = viewport.clientWidth, vh = viewport.clientHeight;
-    scale = Math.min(1, Math.max(0.62, Math.min(vw / 1020, vh / 780)));
-    panX = (vw - 1120 * scale) / 2;
-    panY = (vh - 860 * scale) / 2 - 18;
+    scale = Math.min(1, Math.max(0.55, Math.min(vw / 1120, vh / 840)));
+    panX = (vw - 1280 * scale) / 2;
+    panY = (vh - 960 * scale) / 2 - 14;
     applyTransform();
   }
 
@@ -938,7 +1039,7 @@ const Art = (() => {
   }, { passive: false });
 
   viewport.addEventListener('pointerdown', e => {
-    if (e.target.closest('.entity, .slot-marker')) return;
+    if (e.target.closest('.entity')) return;
     if (e.pointerType === 'touch' && e.touches?.length === 2) return;
     dragging = true; dragMoved = false;
     startX = e.clientX; startY = e.clientY;
@@ -955,9 +1056,27 @@ const Art = (() => {
     applyTransform();
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointerup', e => {
+    const wasDragging = dragging;
+    const moved = dragMoved;
     dragging = false;
     viewport.classList.remove('dragging');
+
+    // Freies Platzieren eines ausgewählten Gebäudes / Deko-Stücks an genau dieser Stelle
+    if (wasDragging && !moved && moving && picked && !e.target.closest('.entity, button, nav, header')) {
+      const rect = viewport.getBoundingClientRect();
+      const wx = (e.clientX - rect.left - panX) / scale;
+      const wy = (e.clientY - rect.top - panY) / scale;
+      const target = thing(picked);
+      if (target) {
+        target.x = Math.max(170, Math.min(1110, Math.round(wx)));
+        target.y = Math.max(190, Math.min(725, Math.round(wy)));
+        picked = null;
+        save();
+        render();
+        toast('Neu platziert');
+      }
+    }
   });
 
   viewport.addEventListener('touchstart', e => {
@@ -999,34 +1118,23 @@ const Art = (() => {
     $('#streak').textContent = streak();
     $('#bar').style.width = due.length ? `${done / due.length * 100}%` : '0';
     $('#progressText').textContent = !state.tasks.length
-      ? 'Noch keine Gebäude auf der Lichtung'
-      : !due.length ? 'Heute ist kein Ziel fällig'
-      : done === due.length ? 'Tagesziele erfüllt'
+      ? 'Lichtung bereit für dein erstes Gebäude'
+      : !due.length ? 'Heute kein Ziel fällig'
+      : done === due.length ? 'Alle Tagesziele erledigt'
       : `Heute ${done} von ${due.length} erledigt`;
 
-    const all = things();
-    const occupiedSlots = new Set(all.map(t => t.slot));
     let html = '';
 
     // Rathaus im Zentrum der Lichtung
-    html += `<button class="entity hall" style="left:${HALL_POS.x}px;top:${HALL_POS.y}px" data-action="hall" aria-label="Rathaus Level ${lvl}">
+    html += `<button class="entity hall" style="left:${HALL_POS.x}px;top:${HALL_POS.y}px;z-index:${HALL_POS.y}" data-action="hall" aria-label="Rathaus Stufe ${lvl}">
       ${Art.townhall(lvl)}<span class="tag">Rathaus · Lv.${lvl}</span></button>`;
 
-    // Freie Bauplätze zeigen, wenn im Umbau-Modus oder noch leer
-    if (moving || !state.tasks.length) {
-      PLOTS.forEach((p, idx) => {
-        if (!occupiedSlots.has(idx)) {
-          html += `<button class="slot-marker ${moving ? 'highlight' : ''}" style="left:${p.x}px;top:${p.y}px" data-action="plot" data-slot="${idx}" title="Bauplatz ${idx + 1}" aria-label="Freier Bauplatz ${idx + 1}"></button>`;
-        }
-      });
-    }
-
-    // Aufgaben-Häuser
+    // Aufgaben-Häuser frei positionierbar
     for (const t of state.tasks) {
-      const pos = plotCoord(t.slot);
+      const p = posOf(t);
       const isDue = L.isDue(t, today), ok = doneToday(t.id);
       const cls = ok ? 'done' : isDue ? 'open' : 'off';
-      html += `<button class="entity house ${cls} ${picked === t.id ? 'picked' : ''}" style="left:${pos.x}px;top:${pos.y}px" data-action="house" data-id="${t.id}" aria-label="${esc(t.name)}">
+      html += `<button class="entity house ${cls} ${picked === t.id ? 'picked' : ''}" style="left:${p.x}px;top:${p.y}px;z-index:${Math.round(p.y)}" data-action="house" data-id="${t.id}" aria-label="${esc(t.name)}">
         <span class="badge">${ok ? '✓' : isDue ? '!' : '·'}</span>
         ${Art.building(t.building, t.color)}
         <span class="tag">${esc(t.name)}</span>
@@ -1035,9 +1143,9 @@ const Art = (() => {
 
     // Gekaufte Deko-Stücke
     for (const it of state.items) {
-      const pos = plotCoord(it.slot);
+      const p = posOf(it);
       const def = shopItem(it.type);
-      html += `<button class="entity deco ${picked === it.id ? 'picked' : ''}" style="left:${pos.x}px;top:${pos.y}px" data-action="deco" data-id="${it.id}" aria-label="${esc(def.name)}">
+      html += `<button class="entity deco ${picked === it.id ? 'picked' : ''}" style="left:${p.x}px;top:${p.y}px;z-index:${Math.round(p.y)}" data-action="deco" data-id="${it.id}" aria-label="${esc(def.name)}">
         ${Art.item(it.type)}
         <span class="tag">${esc(def.name)}</span>
       </button>`;
@@ -1045,7 +1153,13 @@ const Art = (() => {
 
     $('#entities').innerHTML = html;
     $('#moveBtn').classList.toggle('on', moving);
+    viewport.classList.toggle('placing', moving && !!picked);
     $('#buildHint').hidden = !moving;
+    if (moving) {
+      $('#buildHint').textContent = picked
+        ? 'Tippe nun auf eine beliebige Stelle der Lichtung zum Ablegen.'
+        : 'Tippe ein Gebäude oder Deko-Stück an, um es frei zu verschieben.';
+    }
   }
 
   /* Dialoge & Aktionen */
@@ -1100,27 +1214,27 @@ const Art = (() => {
     else toast(change >= 0 ? `+${change} Gold` : `${change} Gold`);
   }
 
-  function openForm(id, slot) {
+  function openForm(id) {
     const old = id ? task(id) : null;
     const free = L.BUDGET - L.allocated(state, id);
     const d = old
       ? { ...old, days: [...old.days] }
-      : { name: '', building: 'eisenhaus', color: '#435e6e', days: [0, 1, 2, 3, 4, 5, 6], reward: Math.min(100, free) };
+      : { name: '', building: 'eisenhaus', color: '#9e4736', days: [0, 1, 2, 3, 4, 5, 6], reward: Math.min(100, free) };
     let manualPick = !!old;
 
-    openSheet(`<h2 id="sheetTitle">${old ? 'Gebäude anpassen' : 'Neues Gebäude platzieren'}</h2>
+    openSheet(`<h2 id="sheetTitle">${old ? 'Gebäude anpassen' : 'Neues Gebäude bauen'}</h2>
       <form id="form" novalidate>
         <label class="field" for="name">Ziel oder Gewohnheit</label>
-        <input type="text" id="name" maxlength="40" placeholder="z. B. Krafttraining, 25 Seiten lesen, Observatorium..." autocomplete="off" value="${esc(d.name)}">
+        <input type="text" id="name" maxlength="40" placeholder="z. B. Training, Lesen, Projekt, Journal..." autocomplete="off" value="${esc(d.name)}">
 
         <label class="field">Gebäude-Design (Alltag & Außergewöhnliches)</label>
         <div class="types">${CATALOG.map(b => `
           <button type="button" data-type="${b.id}" title="${esc(b.label)} (${esc(b.group)})" aria-label="${esc(b.label)}">
-            ${Art.building(b.id, '#435e6e')}
+            ${Art.building(b.id, b.defaultColor)}
             <span>${esc(b.label)}</span>
           </button>`).join('')}</div>
 
-        <label class="field">Dach- & Akzentfarbe</label>
+        <label class="field">Dachfarbe</label>
         <div class="row">${COLORS.map(c => `<button type="button" class="swatch" data-color="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')}
           <input type="color" id="color" value="${d.color}" aria-label="Eigene Farbe"></div>
 
@@ -1137,7 +1251,7 @@ const Art = (() => {
           <input type="number" id="reward" min="0" max="${free}" inputmode="numeric">
         </div>
         <p class="muted" id="freeText"></p>
-        <p id="error" style="color:var(--warn);font-weight:700"></p>
+        <p id="error" style="color:var(--brick);font-weight:700"></p>
         <button class="btn primary block">${old ? 'Änderungen speichern' : 'Auf Lichtung bauen'}</button>
         ${old ? '<button type="button" class="btn danger block" id="del">Gebäude abreißen</button>' : ''}
       </form>`);
@@ -1179,7 +1293,10 @@ const Art = (() => {
       if (!d.name) return void ($('#error').textContent = 'Bitte einen Namen für das Ziel angeben.');
       if (!d.days.length) return void ($('#error').textContent = 'Mindestens einen Wochentag wählen.');
       if (old) Object.assign(old, d);
-      else state.tasks.push({ ...d, id: 't' + Date.now().toString(36), slot: slot ?? freeSlot(), created: today });
+      else {
+        const spot = nextFreeCoord();
+        state.tasks.push({ ...d, id: 't' + Date.now().toString(36), x: spot.x, y: spot.y, slot: spot.slot, created: today });
+      }
       closeSheet(); commit();
     };
     if (old) $('#del').onclick = () => ask(`„${old.name}“ abreißen? Bereits verdientes Gold bleibt erhalten.`, 'Abreißen', () => {
@@ -1191,7 +1308,7 @@ const Art = (() => {
 
   function openShop() {
     const lvl = level(), money = L.balance(state);
-    openSheet(`<h2 id="sheetTitle">Küsten- & Lichtungs-Shop</h2>
+    openSheet(`<h2 id="sheetTitle">Shop</h2>
       <p style="font-weight:700">${Art.coin} ${num(money)} Gold verfügbar</p>
       <div class="shop">${L.SHOP.map(i => {
         const locked = lvl < i.level;
@@ -1206,7 +1323,7 @@ const Art = (() => {
     const refund = Math.floor(def.price / 2);
     openSheet(`<h2 id="sheetTitle">${esc(def.name)}</h2>
       <div class="art-preview">${Art.item(owned.type)}</div>
-      <p class="muted">Zum Umsetzen „Verschieben“ in der unteren Leiste wählen.</p>
+      <p class="muted">Über „Frei bauen“ kannst du das Stück frei auf der Lichtung versetzen.</p>
       <button class="btn danger block" data-action="sell" data-id="${id}">Verkaufen (+${num(refund)} Gold)</button>
       <button class="btn block" data-close>Schließen</button>`);
   }
@@ -1220,35 +1337,22 @@ const Art = (() => {
       <button class="btn block" data-close>Schließen</button>`);
   }
 
-  function openWeather() {
-    const opts = [
-      ['auto', 'Automatisch (Tageszeit & Wechsel)'],
-      ['klar', 'Klarer Himmel'],
-      ['wind', 'Frischer Küstenwind'],
-      ['regen', 'Küstenregen'],
-      ['nebel', 'Seenebel'],
-      ['abend', 'Dämmerung']
-    ];
-    openSheet(`<h2 id="sheetTitle">Wetter & Stimmung</h2>
-      <p class="muted">Beeinflusst Licht, Windbewegung der Bäume, Wellen und Niederschlag.</p>
-      ${opts.map(([val, label]) => `
-        <button class="btn block ${state.weatherMode === val ? 'primary' : ''}" data-set-weather="${val}">${label}</button>
-      `).join('')}`);
-    document.querySelectorAll('[data-set-weather]').forEach(btn => {
-      btn.onclick = () => {
-        state.weatherMode = btn.dataset.setWeather;
-        closeSheet(); commit();
-      };
-    });
+  function openCoins() {
+    const used = L.allocated(state);
+    openSheet(`<h2 id="sheetTitle">Tagesmünzen (${used} / ${L.BUDGET})</h2>
+      <p class="muted">Tippe ein Gebäude an, um seine Belohnung anzupassen.</p>
+      ${state.tasks.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(0,0,0,0.08)">
+        <span>${esc(t.name)}</span>
+        <button class="btn" data-action="edit" data-id="${t.id}">${Art.coin} ${t.reward}</button>
+      </div>`).join('') || '<p class="muted">Noch keine Gebäude vorhanden.</p>'}
+      <button class="btn block" data-close>Schließen</button>`);
   }
 
   function openMenu() {
-    const used = L.allocated(state);
-    openSheet(`<h2 id="sheetTitle">Verwaltung & Spielstand</h2>
+    openSheet(`<h2 id="sheetTitle">Menü & Spielstand</h2>
       <label class="field" for="vName">Name der Lichtung</label>
       <input type="text" id="vName" maxlength="24" value="${esc(state.villageName)}">
       <button class="btn primary block" id="saveName">Namen speichern</button>
-      <p class="muted" style="margin-top:12px">Verteilte Tagesmünzen: <b>${used}</b> / ${L.BUDGET}</p>
       <label class="field">JSON-Backup</label>
       <textarea id="exportData" readonly>${esc(JSON.stringify(state))}</textarea>
       <button class="btn block" id="copyData">Backup kopieren</button>
@@ -1259,7 +1363,7 @@ const Art = (() => {
     };
     $('#copyData').onclick = () => {
       navigator.clipboard?.writeText($('#exportData').value);
-      toast('Spielstand in Zwischenablage kopiert');
+      toast('Spielstand kopiert');
     };
     $('#resetAll').onclick = () => ask('Wirklich gesamten Spielstand löschen?', 'Löschen', () => {
       state = L.emptyState(); closeSheet(); commit();
@@ -1271,30 +1375,21 @@ const Art = (() => {
     if (e.target.closest('[data-close]') || e.target.id === 'backdrop') return closeSheet();
     const el = e.target.closest('[data-action]');
     if (!el) return;
-    const { action, id, slot } = el.dataset;
+    const { action, id } = el.dataset;
 
-    if (moving && (action === 'house' || action === 'deco' || action === 'plot')) {
-      if (!picked && (action === 'house' || action === 'deco')) { picked = id; return render(); }
-      if (picked) {
-        const target = thing(picked);
-        const destSlot = action === 'plot' ? +slot : thing(id)?.slot;
-        if (target && destSlot !== undefined) {
-          const occupant = things().find(t => t.slot === destSlot);
-          if (occupant) occupant.slot = target.slot;
-          target.slot = destSlot;
-        }
-        picked = null; save(); return render();
-      }
+    if (moving && (action === 'house' || action === 'deco')) {
+      picked = picked === id ? null : id;
+      return render();
     }
 
     if (action === 'new') openForm();
-    else if (action === 'plot') openForm(null, +slot);
     else if (action === 'house') openTask(id);
     else if (action === 'toggle') toggle(id);
     else if (action === 'edit') openForm(id);
     else if (action === 'shop') openShop();
     else if (action === 'buy') {
-      if (L.buy(state, id, level(), freeSlot())) {
+      const spot = nextFreeCoord();
+      if (L.buy(state, id, level(), spot)) {
         closeSheet(); commit(); toast(`${shopItem(id).name} platziert`);
       }
     }
@@ -1303,14 +1398,13 @@ const Art = (() => {
       const r = L.sell(state, id); closeSheet(); commit(); toast(`+${num(r)} Gold`);
     }
     else if (action === 'hall') openHall();
-    else if (action === 'weather') openWeather();
+    else if (action === 'coins') openCoins();
     else if (action === 'menu') openMenu();
     else if (action === 'move') { moving = !moving; picked = null; render(); }
   });
 
   L.rollover(state, today);
   save();
-  applyWeather();
   render();
   centerVillage();
 })();
