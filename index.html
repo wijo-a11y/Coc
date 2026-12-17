@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tagwerk – Halmhafen</title>
+<meta name="theme-color" content="#2d414e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>">
+<style>
+:root {
+  /* Halmhafen-Farbpalette: Schiefer, Nordsee, Sandstein, Reet, Klinker */
+  --slate: #2b3f4b;
+  --slate-dark: #1d2c36;
+  --sea: #4f7b8c;
+  --sea-light: #7ea6b5;
+  --paper: #f4efe4;
+  --paper-2: #e7dfd0;
+  --ink: #263238;
+  --muted: #5a6a70;
+  --reed: #8a9b75;
+  --reed-dark: #5e704c;
+  --gold: #d9b061;
+  --brick: #a85242;
+  --line: #344047;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+  font: 15px/1.45 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink); background: var(--reed);
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* Kopfleiste im Schiefer-Look */
+header, nav {
+  background: var(--slate);
+  color: var(--paper);
+  z-index: 2;
+  box-shadow: 0 2px 12px #0f1a2138;
+}
+header {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 2px solid var(--slate-dark);
+}
+h1 { margin: 0; font-size: 1.15rem; letter-spacing: .02em; font-weight: 700; }
+#dateLabel { font-size: .78rem; color: #c7d5dc; }
+.stats { display: flex; gap: 6px; }
+.pill {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--slate-dark); font-size: .88rem;
+}
+.coin { width: 1em; height: 1em; vertical-align: -.14em; }
+.progress {
+  grid-column: 1 / -1; position: relative; height: 18px;
+  border-radius: 99px; background: var(--slate-dark); overflow: hidden;
+}
+.progress i {
+  position: absolute; inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--sea), var(--sea-light));
+  transition: width .4s ease;
+}
+.progress span {
+  position: relative; display: block; text-align: center;
+  font-size: .74rem; line-height: 18px; letter-spacing: .01em;
+}
+
+/* Küstenwiese / Hafenboden */
+main {
+  flex: 1; overflow: auto;
+  background:
+    radial-gradient(circle at 18% 22%, #ffffff16 0 1.5px, transparent 2.5px) 0 0 / 54px 54px,
+    radial-gradient(circle at 76% 68%, #2e3e2724 0 1.5px, transparent 2.5px) 0 0 / 42px 48px,
+    linear-gradient(180deg, #91a485 0%, #869a7b 78%, #5e8494 96%, #4e7485 100%);
+}
+#village {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 6px; max-width: 480px; margin: 0 auto; padding: 16px 10px 32px;
+}
+.plot {
+  position: relative; aspect-ratio: 1 / 1.14; padding: 0; border: 0; background: none;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0;
+}
+.plot svg { width: 100%; height: auto; overflow: visible; transition: transform .15s ease; }
+.plot .label {
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: .73rem; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+  background: #f4efe4ee; border: 1px solid #9aa39b; color: var(--ink);
+  box-shadow: 0 2px 4px #1d2c361c;
+}
+
+/* Sandstein-/Kopfstein-Hof unter jedem Haus */
+.house::before, .hall::before {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: 13%; height: 22%;
+  border-radius: 50%; background: #c9bfaa; opacity: .65;
+  box-shadow: inset 0 1px 4px #34404724;
+}
+.house svg, .hall svg, .house .label, .hall .label { position: relative; }
+.house.off svg { filter: grayscale(.75) brightness(.92) opacity(.82); }
+.house:active svg, .hall:active svg { transform: scale(.95); }
+.badge {
+  position: absolute; top: 2px; right: 4px; min-width: 24px; height: 24px; padding: 0 5px; z-index: 1;
+  display: grid; place-items: center; border-radius: 99px; font-weight: 700; font-size: .78rem;
+  border: 1.5px solid var(--slate-dark); background: var(--gold); color: var(--slate-dark);
+  box-shadow: 0 2px 5px #1d2c3633;
+}
+.open .badge { animation: bob 1.8s ease-in-out infinite; }
+.done .badge { background: var(--sea); color: #fff; border-color: var(--slate-dark); }
+.off .badge { background: var(--paper-2); color: var(--muted); font-size: .68rem; }
+.hall svg { width: 118%; margin: 0 -9%; }
+.hall .label { background: var(--gold); border-color: #9e7e3e; color: var(--slate-dark); }
+.moving .plot.free { border: 1.5px dashed #ffffffbb; border-radius: 12px; }
+.moving .plot.picked { background: #ffffff44; border-radius: 12px; }
+
+/* Navigationsleiste */
+nav {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--slate-dark);
+}
+nav button {
+  display: flex; flex-direction: column; align-items: center;
+  border: 1px solid var(--slate-dark); border-radius: 10px;
+  padding: 5px 4px; background: var(--paper); color: var(--ink);
+  font-size: .74rem; font-weight: 600;
+}
+nav button b { font-size: 1.05rem; line-height: 1.25; }
+nav button.on { background: var(--gold); border-color: #9e7e3e; }
+
+#buildHint {
+  position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+  width: max-content; max-width: 92%; padding: 6px 14px; border-radius: 99px;
+  background: var(--slate-dark); color: var(--paper); font-size: .82rem; z-index: 3;
+}
+
+/* Modal-Sheet */
+#backdrop {
+  position: fixed; inset: 0; z-index: 10; background: #14202988;
+  backdrop-filter: blur(2px);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+#sheet {
+  position: relative; width: 100%; max-width: 480px; max-height: 90dvh; overflow: auto;
+  padding: 20px 16px calc(22px + env(safe-area-inset-bottom));
+  background: var(--paper); border: 2px solid var(--slate); border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+.close {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+  border-radius: 50%; border: 1px solid #b5aea0; background: var(--paper-2);
+}
+h2 { margin: 0 40px 10px 0; font-size: 1.18rem; color: var(--slate-dark); overflow-wrap: anywhere; }
+p { margin: 8px 0; }
+.muted { font-size: .84rem; color: var(--muted); }
+.art { width: 140px; margin: 0 auto; }
+.art svg { width: 100%; overflow: visible; }
+label.field { display: block; margin: 12px 0 4px; font-weight: 600; font-size: .9rem; }
+input[type=text], input[type=number], textarea {
+  width: 100%; padding: 9px 10px; border-radius: 8px;
+  border: 1.5px solid #9aa39b; background: #fcfaf5;
+}
+input[type=number] { width: 88px; }
+textarea { height: 110px; font: 12px ui-monospace, monospace; color: var(--ink); }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--sea); }
+input[type=color] { width: 40px; height: 36px; padding: 0; border: 1.5px solid #9aa39b; border-radius: 8px; background: none; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row.nowrap { flex-wrap: nowrap; }
+.types { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.types button { padding: 3px; border: 1.5px solid transparent; border-radius: 9px; background: var(--paper-2); }
+.types button[aria-pressed=true] { border-color: var(--slate); background: #e8d5ac; }
+.types svg { width: 100%; display: block; }
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #7d8680; }
+.swatch[aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--slate-dark); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.days button { padding: 7px 0; border-radius: 8px; border: 1px solid #9aa39b; background: #fcfaf5; font-size: .85rem; }
+.days button[aria-pressed=true] { background: var(--sea); border-color: var(--slate-dark); color: #fff; }
+.btn {
+  padding: 10px 14px; border-radius: 10px; border: 1px solid #9aa39b;
+  background: var(--paper-2); font-weight: 600;
+}
+.btn.primary { background: var(--sea); border-color: var(--slate-dark); color: #fff; }
+.btn.danger { background: var(--brick); border-color: #703328; color: #fff; }
+.btn.block { display: block; width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.history { display: flex; gap: 6px; margin: 12px 0; }
+.history span { flex: 1; text-align: center; font-size: .72rem; color: var(--muted); }
+.history i { display: block; height: 20px; margin-bottom: 3px; border-radius: 5px; background: var(--paper-2); }
+.history .yes i { background: var(--sea); }
+.history .no i { background: var(--brick); opacity: .65; }
+.history .wait i { border: 1.5px dashed var(--slate); }
+.shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 8px; border-radius: 10px; border: 1px solid #b5aea0; background: #fcfaf5;
+}
+.item svg:not(.coin) { width: 70%; overflow: visible; }
+.plot.free svg { opacity: .78; }
+.share { padding: 8px 0; border-bottom: 1px solid #0001; }
+
+#toast {
+  position: fixed; left: 50%; top: 28%; translate: -50% 0; z-index: 20;
+  width: max-content; max-width: 90%; text-align: center;
+  padding: 9px 16px; border-radius: 10px;
+  background: var(--slate-dark); color: var(--paper); border: 1px solid var(--gold);
+  font-weight: 600; opacity: 0; pointer-events: none;
+}
+#toast.show { animation: pop 2.1s ease forwards; }
+
+.smoke { animation: rise 3.2s ease-in-out infinite; }
+.sails { transform-origin: 50px 42px; animation: spin 11s linear infinite; }
+.spark { animation: blink 2s ease-in-out infinite; }
+.flame { animation: rise 1.3s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -4px; } }
+@keyframes rise { 50% { translate: 0 -4px; opacity: .35; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes pop { 0% { opacity: 0; scale: .92; } 12%, 82% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: -50% -22px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #toast.show { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1 id="villageName">Halmhafen</h1>
+    <span id="dateLabel"></span>
+  </div>
+  <div class="stats">
+    <span class="pill" title="Gold"><span id="coinIcon"></span><b id="gold">0</b></span>
+    <span class="pill" title="Tage am Stück">🔥 <b id="streak">0</b></span>
+  </div>
+  <div class="progress"><i id="bar"></i><span id="progressText"></span></div>
+</header>
+
+<main id="map">
+  <div id="village"></div>
+</main>
+
+<div id="buildHint" hidden>Tippe ein Haus an, dann seinen neuen Platz.</div>
+
+<nav>
+  <button data-action="new"><b>＋</b>Bauen</button>
+  <button data-action="shop"><b>🛒</b>Shop</button>
+  <button data-action="coins"><b>🪙</b>Münzen</button>
+  <button data-action="move" id="moveBtn"><b>✥</b>Umbauen</button>
+  <button data-action="menu"><b>☰</b>Menü</button>
+</nav>
+
+<div id="backdrop" hidden>
+  <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="close" data-close aria-label="Schließen">✕</button>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* Spielregeln */
+(function (root) {
+  'use strict';
+  const BUDGET = 1000;
+  const LEVELS = [0, 3, 7, 14, 30, 60, 100, 180, 270, 365];
+
+  const SHOP = [
+    { type: 'blumen', name: 'Stranddisteln', price: 200, level: 1 },
+    { type: 'tanne', name: 'Küstentanne', price: 300, level: 1 },
+    { type: 'laterne', name: 'Hafenlaterne', price: 500, level: 1 },
+    { type: 'bank', name: 'Kaibank', price: 800, level: 1 },
+    { type: 'feuer', name: 'Strandfeuer', price: 1200, level: 2 },
+    { type: 'teich', name: 'Watt-Teich', price: 2000, level: 3 },
+    { type: 'katze', name: 'Hafenkatze', price: 3000, level: 3 },
+    { type: 'fontaene', name: 'Marktbrunnen', price: 5000, level: 5 },
+    { type: 'pokal', name: 'Kapitänspokal', price: 10000, level: 7 }
+  ];
+
+  const pad = n => String(n).padStart(2, '0');
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const toDate = key => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+  const addDays = (key, n) => { const d = toDate(key); d.setDate(d.getDate() + n); return dayKey(d); };
+  const weekday = key => (toDate(key).getDay() + 6) % 7;
+
+  const emptyState = () => ({ version: 1, villageName: 'Halmhafen', strict: false, tasks: [], history: {}, best: 0, lastSeen: null, items: [], spent: 0 });
+  const isDue = (task, key) => task.created <= key && task.days.includes(weekday(key));
+  const dueTasks = (state, key) => state.tasks.filter(t => isDue(t, key));
+  const statusFor = (due, done) => !due.length ? 'rest' : due.every(t => t.id in done) ? 'done' : 'open';
+
+  function syncDay(state, key) {
+    const rec = state.history[key] || (state.history[key] = { done: {}, status: 'open' });
+    rec.status = statusFor(dueTasks(state, key), rec.done);
+    return rec;
+  }
+
+  function rollover(state, today) {
+    if (state.lastSeen && state.lastSeen < today) {
+      state.best = bestStreak(state, state.lastSeen);
+      for (let k = addDays(state.lastSeen, 1); k < today; k = addDays(k, 1)) {
+        if (!state.history[k]) state.history[k] = { done: {}, status: statusFor(dueTasks(state, k), {}) };
+      }
+    }
+    if (!state.lastSeen || state.lastSeen < today) state.lastSeen = today;
+    syncDay(state, today);
+  }
+
+  function streak(state, today) {
+    const keys = Object.keys(state.history).sort();
+    if (!keys.length) return 0;
+    let n = state.history[today]?.status === 'done' ? 1 : 0;
+    for (let k = addDays(today, -1); k >= keys[0]; k = addDays(k, -1)) {
+      const status = state.history[k]?.status ?? statusFor(dueTasks(state, k), {});
+      if (status === 'done') n++;
+      else if (status === 'open') break;
+    }
+    return n;
+  }
+
+  const bestStreak = (state, today) => Math.max(state.best, streak(state, today));
+
+  function taskStreak(state, task, today) {
+    let n = state.history[today]?.done[task.id] !== undefined ? 1 : 0;
+    for (let k = addDays(today, -1); k >= task.created; k = addDays(k, -1)) {
+      if (state.history[k]?.done[task.id] !== undefined) n++;
+      else if (task.days.includes(weekday(k))) break;
+    }
+    return n;
+  }
+
+  const levelFor = days => LEVELS.reduce((lvl, need, i) => days >= need ? i + 1 : lvl, 1);
+  const sum = values => values.reduce((a, b) => a + b, 0);
+  const gold = state => sum(Object.values(state.history).map(r => sum(Object.values(r.done))));
+  const allocated = (state, exceptId) => sum(state.tasks.filter(t => t.id !== exceptId).map(t => t.reward));
+
+  function toggle(state, id, today) {
+    const task = state.tasks.find(t => t.id === id);
+    if (!task) return 0;
+    const rec = syncDay(state, today);
+    let change;
+    if (id in rec.done) {
+      change = -rec.done[id];
+      delete rec.done[id];
+    } else {
+      if (!isDue(task, today)) return 0;
+      change = Math.max(0, Math.min(task.reward, BUDGET - sum(Object.values(rec.done))));
+      rec.done[id] = change;
+    }
+    syncDay(state, today);
+    return change;
+  }
+
+  const balance = state => gold(state) - state.spent;
+
+  function buy(state, type, level, slot) {
+    const item = SHOP.find(i => i.type === type);
+    if (!item || level < item.level || balance(state) < item.price) return false;
+    state.items.push({ id: 'd' + Date.now().toString(36) + state.items.length, type, slot });
+    state.spent += item.price;
+    return true;
+  }
+
+  function sell(state, id) {
+    const owned = state.items.find(i => i.id === id);
+    if (!owned) return 0;
+    const refund = Math.floor(SHOP.find(i => i.type === owned.type).price / 2);
+    state.items = state.items.filter(i => i !== owned);
+    state.spent -= refund;
+    return refund;
+  }
+
+  function sanitize(raw, buildings) {
+    if (!raw || !Array.isArray(raw.tasks) || typeof raw.history !== 'object' || !raw.history) throw new Error('Kein gültiger Spielstand');
+    const state = emptyState();
+    state.villageName = String(raw.villageName || 'Halmhafen').slice(0, 24);
+    state.strict = !!raw.strict;
+    state.best = Math.max(0, Math.floor(Number(raw.best) || 0));
+    const isKey = k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k);
+    state.lastSeen = isKey(raw.lastSeen) ? raw.lastSeen : null;
+    let left = BUDGET;
+    const slots = new Set();
+    const place = wanted => {
+      let slot = Number.isInteger(wanted) && wanted >= 0 && wanted < 200 ? wanted : 0;
+      while (slots.has(slot)) slot++;
+      slots.add(slot);
+      return slot;
+    };
+    raw.tasks.slice(0, 60).forEach((t, i) => {
+      const reward = Math.max(0, Math.min(left, Math.floor(Number(t.reward) || 0)));
+      left -= reward;
+      const slot = place(t.slot);
+      state.tasks.push({
+        id: String(t.id || 't' + i).replace(/[^\w-]/g, ''),
+        name: String(t.name || 'Aufgabe').slice(0, 40),
+        building: buildings.includes(t.building) ? t.building : buildings[0],
+        color: /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#466173',
+        days: [...new Set((t.days || []).filter(d => Number.isInteger(d) && d >= 0 && d < 7))],
+        reward, slot,
+        created: isKey(t.created) ? t.created : dayKey()
+      });
+    });
+    state.spent = Math.max(0, Math.floor(Number(raw.spent) || 0));
+    (Array.isArray(raw.items) ? raw.items : []).slice(0, 100).forEach((item, i) => {
+      if (SHOP.some(s => s.type === item.type)) state.items.push({ id: 'd' + i + 'x', type: item.type, slot: place(item.slot) });
+    });
+    for (const [key, rec] of Object.entries(raw.history)) {
+      if (!isKey(key) || !rec) continue;
+      const done = {};
+      for (const [id, coins] of Object.entries(rec.done || {})) done[id.replace(/[^\w-]/g, '')] = Math.max(0, Math.min(BUDGET, Number(coins) || 0));
+      state.history[key] = { done, status: ['done', 'open', 'rest'].includes(rec.status) ? rec.status : 'open' };
+    }
+    return state;
+  }
+
+  const api = { SHOP, balance, buy, sell, BUDGET, LEVELS, dayKey, addDays, weekday, emptyState, isDue, dueTasks, syncDay, rollover, streak, bestStreak, taskStreak, levelFor, gold, allocated, toggle, sanitize };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Logic = api;
+})(this);
+
+/* Halmhafen SVG-Grafiken: feine Linien, Reet/Schiefer, Klinker & Fachwerk */
+const Art = (() => {
+  'use strict';
+  const LINE = '#2f3a40';
+  const S = `stroke="${LINE}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"`;
+
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <pattern id="planks" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 5.5H12" stroke="#2f3a40" stroke-opacity=".18" fill="none"/></pattern>
+    <pattern id="bricks" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 3.8H10M0 7.8H10M2.5 0V3.8M7.5 3.8V7.8" stroke="#2f3a40" stroke-opacity=".18" fill="none"/></pattern>
+    <pattern id="thatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2L4 7M4 0L8 6" stroke="#1e272b" stroke-opacity=".18" fill="none"/></pattern>
+  </defs></svg>`;
+
+  const rect = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${S} ${extra}/>`;
+  const wall = (x, y, w, h, fill, tex) => rect(x, y, w, h, fill) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${tex})"/>`;
+  const roof = (pts, color) => `<polygon points="${pts}" fill="${color}" ${S}/><polygon points="${pts}" fill="url(#thatch)"/>`;
+  const circle = (cx, cy, r, fill, extra = '') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${S} ${extra}/>`;
+  const door = (x, y, w = 12, h = 18) => `<path d="M${x} ${y + h}V${y + 3}h${w}V${y + h}z" fill="#523d31" ${S}/><circle cx="${x + w - 3}" cy="${y + h * .58}" r="1.1" fill="#d9b061"/>`;
+  const win = (x, y, s = 10) => rect(x, y, s, s, '#d8e4e8') + `<path d="M${x + s / 2} ${y}v${s}M${x} ${y + s / 2}h${s}" stroke="${LINE}" stroke-width="1.2"/>`;
+  const shadow = (rx = 36, cx = 50, cy = 87) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="6" fill="#233138" opacity=".18"/>`;
+
+  const TYPES = {
+    huette: { label: 'Reetkate', draw: c =>
+      rect(64, 26, 8, 18, '#8d9699') + wall(22, 52, 56, 34, '#e6dfd1', 'planks') +
+      `<path d="M22 52v34M78 52v34M22 68h56" stroke="#634d3f" stroke-width="2" opacity=".7"/>` +
+      roof('11,55 50,24 89,55', c) + door(44, 68) + win(27, 61) + win(63, 61) },
+    gym: { label: 'Bootsschuppen', draw: c =>
+      wall(16, 50, 68, 36, '#c7ccd0', 'planks') + roof('10,52 24,33 76,33 90,52', c) +
+      `<path d="M26 86V60h48v26" fill="#7c878d" ${S}/>` +
+      `<path d="M36 60v26M50 60v26M64 60v26" stroke="${LINE}" stroke-width="1.3"/>` +
+      `<circle cx="50" cy="43" r="5" fill="#d8e4e8" ${S}/>` },
+    bibliothek: { label: 'Lesestube', draw: c =>
+      wall(23, 40, 54, 46, '#e9e1d2', 'bricks') + roof('15,43 50,15 85,43', c) +
+      win(29, 48) + win(61, 48) + door(44, 68) + win(29, 68) + win(61, 68) +
+      `<rect x="44" y="28" width="12" height="10" rx="1" fill="#d8e4e8" ${S}/>` },
+    zelt: { label: 'Strandzelt', draw: c =>
+      `<path d="M50 18V9l12 4-12 4" fill="#d9b061" ${S}/>` + roof('50,18 86,86 14,86', c) +
+      `<path d="M50 34L36 86M50 34L64 86" stroke="#f4efe4" stroke-width="3.5" opacity=".7"/>` +
+      `<polygon points="50,50 62,86 38,86" fill="#2b3f4b" ${S}/>` },
+    brunnen: { label: 'Dorfbrunnen', draw: c =>
+      `<path d="M30 66V36M70 66V36" stroke="#523d31" stroke-width="4.5"/>` + roof('20,40 50,18 80,40', c) +
+      `<path d="M50 40v14" stroke="${LINE}" stroke-width="1.4"/>` + rect(45, 52, 10, 9, '#9f876f') +
+      wall(24, 66, 52, 20, '#b5b8b4', 'bricks') + `<ellipse cx="50" cy="66" rx="26" ry="6.5" fill="#5e8d9f" ${S}/>` },
+    garten: { label: 'Gewächshaus', draw: c =>
+      `<polygon points="19,86 19,50 50,25 81,50 81,86" fill="#d4e4e2" ${S}/>` +
+      [[32, 76, 8], [46, 78, 7], [62, 74, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#6e8c67"/>`).join('') +
+      `<path d="M34 38V86M50 25V86M66 38V86M19 62H81" stroke="#f4efe4" stroke-width="2" opacity=".85"/>` +
+      `<path d="M15 53L50 25L85 53" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"/>` },
+    kueche: { label: 'Bäckerei', draw: c =>
+      `<g class="smoke" fill="#eaeef0" opacity=".75"><circle cx="70" cy="18" r="4.5"/><circle cx="76" cy="10" r="3.5"/></g>` +
+      rect(64, 24, 9, 22, '#9c6252') + wall(20, 50, 60, 36, '#dfd6c7', 'bricks') +
+      roof('13,52 34,31 66,31 87,52', '#4a555b') + door(61, 66, 12, 20) +
+      win(28, 66, 14) + `<path d="M22 57h28l2 8H20z" fill="${c}" ${S}/>` },
+    werkstatt: { label: 'Werft', draw: c =>
+      wall(18, 48, 64, 38, '#b5a898', 'planks') + roof('12,53 12,41 88,25 88,39', c) +
+      rect(40, 62, 22, 24, '#4c575e') + `<path d="M40 62l22 24M62 62L40 86" stroke="#2f3a40" stroke-width="1.6"/>` +
+      win(23, 60) + `<circle cx="72" cy="62" r="7" fill="none" stroke="#4c575e" stroke-width="3.5" stroke-dasharray="4 2"/>` },
+    turm: { label: 'Leuchtturm', draw: c =>
+      `<polygon points="36,86 41,28 59,28 64,86" fill="#ebe5d9" ${S}/>` +
+      `<path d="M39 62h22M40 44h20" stroke="${c}" stroke-width="8"/>` +
+      rect(39, 20, 22, 10, '#d8e4e8') + roof('35,21 50,7 65,21', '#2b3f4b') +
+      `<circle class="spark" cx="50" cy="25" r="4.5" fill="#f5d98e"/>` + door(45, 70, 10, 16) },
+    muehle: { label: 'Windmühle', draw: c =>
+      `<polygon points="32,86 39,40 61,40 68,86" fill="#d8cfc0" ${S}/><polygon points="32,86 39,40 61,40 68,86" fill="url(#bricks)"/>` +
+      roof('34,43 50,24 66,43', c) + door(43, 68, 14, 18) +
+      `<g class="sails" ${S} fill="#f4efe4"><path d="M50 42L46 10h8zM50 42L82 38v8zM50 42L54 74H46zM50 42L18 46V38z"/></g>` +
+      circle(50, 42, 3.5, '#523d31') }
+  };
+
+  const house = (type, color) => {
+    const t = TYPES[type] || TYPES.huette;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${shadow()}${t.draw(color)}</svg>`;
+  };
+
+  function townhall(level) {
+    const w = Math.min(48 + level * 3.8, level >= 6 ? 66 : 74);
+    const h = 32 + (level >= 4 ? 12 : 0) + (level >= 7 ? 7 : 0);
+    const x = 60 - w / 2, y = 108 - h, peak = y - 28;
+    const stone = level >= 3;
+    const color = level >= 10 ? '#b89242' : level >= 8 ? '#3b5261' : level >= 6 ? '#466173' : level >= 3 ? '#7c433a' : '#5e6b6e';
+    let s = shadow(34 + level * 2.2, 60, 109);
+    if (level >= 6) {
+      for (const tx of [10, 92]) {
+        s += wall(tx, 58, 18, 50, '#d6cfc2', 'bricks') + roof(`${tx - 3},60 ${tx + 9},34 ${tx + 21},60`, color) + win(tx + 4, 68, 9);
+      }
+    }
+    s += wall(x, y, w, h, stone ? '#e6dfd1' : '#d8ccb8', stone ? 'bricks' : 'planks');
+    s += roof(`${x - 7},${y + 3} 60,${peak} ${x + w + 7},${y + 3}`, color);
+    if (level >= 2) s += `<path d="M60 ${peak}v-15" stroke="${LINE}" stroke-width="2"/><path d="M60 ${peak - 15}l15 4.5-15 5z" fill="#a85242" ${S}/>`;
+    s += circle(60, y - 9, 6, '#f4efe4') + `<path d="M60 ${y - 13}v4h2.5" stroke="${LINE}" stroke-width="1.3" fill="none"/>`;
+    s += door(52, 86, 16, 22);
+    s += win(x + 6, 89) + win(x + w - 16, 89);
+    if (level >= 4) s += win(x + 7, y + 7) + win(55, y + 7) + win(x + w - 17, y + 7);
+    if (level >= 10) s += '<g class="spark" fill="#f5d98e"><path d="M18 22l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5zM100 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>';
+    return `<svg viewBox="0 -12 120 128" aria-hidden="true">${s}</svg>`;
+  }
+
+  const DECOR = [
+    `<ellipse cx="50" cy="84" rx="20" ry="5" fill="#233138" opacity=".16"/>` + rect(46, 62, 8, 22, '#634d3f') + circle(50, 48, 20, '#5e7a58') + '<circle cx="44" cy="42" r="6" fill="#77946e"/>',
+    circle(39, 76, 9, '#688261') + circle(54, 72, 11, '#789470') + circle(66, 78, 7, '#688261'),
+    `<ellipse cx="47" cy="76" rx="14" ry="9" fill="#a8ada9" ${S}/><ellipse cx="66" cy="81" rx="7" ry="5" fill="#bfc3be" ${S}/>`,
+    [[36, 72, '#e8e2d3'], [58, 79, '#d9b061'], [67, 64, '#9eb7c2']].map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${f}"/><circle cx="${x}" cy="${y}" r="1.8" fill="#634d3f"/>`).join(''),
+    '', ''
+  ];
+  const decor = i => `<svg viewBox="0 0 100 100" aria-hidden="true">${DECOR[(i * 5 + 3) % DECOR.length]}</svg>`;
+
+  const ITEMS = {
+    blumen: rect(20, 72, 60, 14, '#7a6957', 'rx="4"') + [[30,68,'#9eb7c2'],[44,64,'#f4efe4'],[58,67,'#d9b061'],[70,65,'#c29ba8']].map(([x,y,f]) => circle(x,y,5,f)).join(''),
+    tanne: rect(46, 70, 8, 16, '#523d31') + roof('50,35 74,74 26,74', '#39574b') + roof('50,21 70,56 30,56', '#446658') + roof('50,9 65,38 35,38', '#4f7565'),
+    laterne: rect(47, 34, 6, 52, '#2d373d') + '<circle class="spark" cx="50" cy="26" r="16" fill="#f5d98e" opacity=".4"/>' + rect(42, 18, 16, 18, '#f5d98e', 'rx="2"') + roof('38,19 50,9 62,19', '#2d373d'),
+    bank: `<path d="M24 86V66M76 86V66" stroke="${LINE}" stroke-width="4"/>` + wall(18, 49, 64, 9, '#9e8973', 'planks') + wall(15, 66, 70, 8, '#b59f87', 'planks'),
+    feuer: `<path d="M28 84L70 72M30 72L72 84" stroke="#523d31" stroke-width="6.5" stroke-linecap="round"/><g class="flame"><path d="M50 38q20 20 11 32q-11 9-22 0q-8-11 4-20q0 9 6 8q-5-9 1-20z" fill="#c9713b" ${S}/><path d="M50 56q9 10 4 16q-5 3-8 0q-5-6 4-16z" fill="#e8c16b"/></g>`,
+    teich: `<ellipse cx="50" cy="70" rx="40" ry="17" fill="#5e8d9f" ${S}/><ellipse cx="32" cy="73" rx="9" ry="4" fill="#688261"/><ellipse cx="58" cy="66" rx="12" ry="7" fill="#e6dfd1" ${S}/>` + circle(68, 58, 6, '#e6dfd1'),
+    katze: `<path d="M66 82q18 0 13-20" fill="none" stroke="#636e73" stroke-width="6" stroke-linecap="round"/><ellipse cx="50" cy="70" rx="18" ry="16" fill="#636e73" ${S}/>` + roof('36,41 37,21 49,32', '#636e73') + roof('64,41 63,21 51,32', '#636e73') + circle(50, 44, 15, '#636e73') + `<path d="M43 41v3.5M57 41v3.5M47 50q3 3 6 0" fill="none" stroke="#f4efe4" stroke-width="2" stroke-linecap="round"/>`,
+    fontaene: wall(19, 68, 62, 18, '#b5b8b4', 'bricks') + `<ellipse cx="50" cy="68" rx="31" ry="7.5" fill="#5e8d9f" ${S}/>` + rect(45, 42, 10, 26, '#c7ccd0') + `<ellipse cx="50" cy="42" rx="17" ry="5.5" fill="#5e8d9f" ${S}/><path class="flame" d="M50 38V18M50 20q-15 0-17 20M50 20q15 0 17 20" fill="none" stroke="#c3dde6" stroke-width="3.2" stroke-linecap="round"/>`,
+    pokal: wall(30, 66, 40, 20, '#c7ccd0', 'bricks') + `<path d="M34 25H23q0 19 17 21M66 25h11q0 19-17 21" fill="none" stroke="#b89242" stroke-width="5"/><path d="M33 19h34v10q-2 21-17 23q-15-2-17-23z" fill="#d9b061" ${S}/>` + rect(44, 52, 12, 14, '#b89242')
+  };
+  const item = type => `<svg viewBox="0 0 100 100" aria-hidden="true">${shadow()}${ITEMS[type]}</svg>`;
+  const coin = '<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#d9b061" stroke="#8a6c30" stroke-width="1.8"/><path d="M10 5.5v9" stroke="#8a6c30" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  return { defs, house, townhall, decor, item, coin, TYPES };
+})();
+
+/* Oberfläche & Logik-Steuerung */
+(() => {
+  'use strict';
+  const L = Logic;
+  const KEY = 'tagwerk';
+  const TYPES = Object.keys(Art.TYPES);
+  const COLORS = ['#466173', '#7c433a', '#4f6b53', '#5c5563', '#a68246', '#3d4c54'];
+  const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+  const HALL_CELL = 4;
+  const SLOT_ORDER = [3, 4, 6, 1, 5, 7, 0, 2];
+  const HINTS = [
+    [/gym|fitness|sport|training|kraft|lauf|jogg/i, 'gym'], [/lesen|buch|lern|studi|vokabel/i, 'bibliothek'],
+    [/medit|yoga|atmen|dehn/i, 'zelt'], [/wasser|trink/i, 'brunnen'], [/pflanz|garten|obst|gemüse|gesund/i, 'garten'],
+    [/koch|back|frühstück|küche/i, 'kueche'], [/arbeit|projekt|video|clip|schneid|code|räum|putz/i, 'werkstatt'],
+    [/schlaf|bett|journal|tagebuch|handy|bildschirm/i, 'turm'], [/spazier|fahrrad|schritte|draußen/i, 'muehle']
+  ];
+
+  const $ = sel => document.querySelector(sel);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  let today = L.dayKey();
+  let state = load();
+  let moving = false, picked = null, warned = false;
+
+  document.body.insertAdjacentHTML('afterbegin', Art.defs);
+  $('#coinIcon').innerHTML = Art.coin;
+
+  function load() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(KEY);
+      if (raw) return L.sanitize(JSON.parse(raw), TYPES);
+    } catch (e) {
+      try { if (raw) localStorage.setItem(KEY + '-defekt', raw); } catch (_) {}
+    }
+    return L.emptyState();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { if (!warned) { warned = true; toast('Speichern nicht möglich'); } }
+  }
+  function commit() { L.syncDay(state, today); save(); render(); }
+
+  const streak = () => L.streak(state, today);
+  const level = () => L.levelFor(state.strict ? streak() : L.bestStreak(state, today));
+  const task = id => state.tasks.find(t => t.id === id);
+  const things = () => [...state.tasks, ...state.items];
+  const thing = id => things().find(t => t.id === id);
+  const shopItem = type => L.SHOP.find(i => i.type === type);
+  const num = n => n.toLocaleString('de-DE');
+  const doneToday = id => state.history[today]?.done[id] !== undefined;
+  const cellOf = slot => slot >= HALL_CELL ? slot + 1 : slot;
+  const slotOf = cell => cell > HALL_CELL ? cell - 1 : cell;
+  const daysText = days => days.length === 7 ? 'Täglich' : days.slice().sort().map(d => DAYS[d]).join(', ');
+  const freeSlot = () => {
+    const used = new Set(things().map(t => t.slot));
+    const first = SLOT_ORDER.find(s => !used.has(s));
+    if (first !== undefined) return first;
+    let s = 8; while (used.has(s)) s++;
+    return s;
+  };
+
+  function render() {
+    const due = L.dueTasks(state, today), done = due.filter(t => doneToday(t.id)).length, lvl = level();
+    $('#villageName').textContent = state.villageName;
+    $('#dateLabel').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#gold').textContent = num(L.balance(state));
+    $('#streak').textContent = streak();
+    $('#bar').style.width = due.length ? `${done / due.length * 100}%` : '0';
+    $('#progressText').textContent = !state.tasks.length ? 'Noch keine Häuser' : !due.length ? 'Heute ist frei' : done === due.length ? 'Alles geschafft' : `Heute ${done} von ${due.length} erledigt`;
+
+    const bySlot = new Map(things().map(t => [t.slot, t]));
+    const lastCell = Math.max(11, ...things().map(t => cellOf(t.slot) + 3));
+    const cells = Math.ceil((lastCell + 1) / 3) * 3;
+    let html = '';
+    for (let c = 0; c < cells; c++) {
+      if (c === HALL_CELL) {
+        html += `<button class="plot hall" data-action="hall">${Art.townhall(lvl)}<span class="label">Rathaus ${lvl}</span></button>`;
+        continue;
+      }
+      const slot = slotOf(c), t = bySlot.get(slot);
+      if (t && t.type) {
+        html += `<button class="plot deco ${picked === t.id ? 'picked' : ''}" data-action="deco" data-id="${t.id}" aria-label="${shopItem(t.type).name}">${Art.item(t.type)}</button>`;
+      } else if (t) {
+        const isDue = L.isDue(t, today), ok = doneToday(t.id);
+        const cls = ok ? 'done' : isDue ? 'open' : 'off';
+        html += `<button class="plot house ${cls} ${picked === t.id ? 'picked' : ''}" data-action="house" data-id="${t.id}" aria-label="${esc(t.name)}">
+          <span class="badge">${ok ? '✓' : isDue ? '!' : '—'}</span>${Art.house(t.building, t.color)}<span class="label">${esc(t.name)}</span></button>`;
+      } else {
+        html += `<button class="plot free" data-action="plot" data-slot="${slot}" aria-label="Freier Bauplatz">${Art.decor(c)}</button>`;
+      }
+    }
+    if (!state.tasks.length) {
+      html = `<div style="grid-column:1/-1;background:var(--paper);border:1.5px solid var(--slate);border-radius:12px;padding:14px;text-align:center">
+        <p><b>Dein Hafen ist noch leer.</b><br>Jede Gewohnheit wird ein eigenes Haus in Halmhafen.</p>
+        <button class="btn primary block" data-action="new">Erstes Haus bauen</button>
+        <button class="btn block" data-action="examples">Mit Beispielen starten</button></div>` + html;
+    }
+    $('#village').innerHTML = html;
+    $('#village').classList.toggle('moving', moving);
+    $('#moveBtn').classList.toggle('on', moving);
+    $('#buildHint').hidden = !moving;
+  }
+
+  function openSheet(html) {
+    $('#sheetBody').innerHTML = html;
+    $('#backdrop').hidden = false;
+    $('#sheet').scrollTop = 0;
+  }
+  const closeSheet = () => { $('#backdrop').hidden = true; };
+
+  function toast(text) {
+    const el = $('#toast');
+    el.textContent = text;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+  }
+
+  function ask(question, yes, onYes) {
+    openSheet(`<h2 id="sheetTitle">${esc(question)}</h2>
+      <button class="btn danger block" id="yes">${esc(yes)}</button><button class="btn block" data-close>Abbrechen</button>`);
+    $('#yes').onclick = onYes;
+  }
+
+  function openTask(id) {
+    const t = task(id), isDue = L.isDue(t, today), ok = doneToday(id);
+    let history = '';
+    for (let i = 6; i >= 0; i--) {
+      const k = L.addDays(today, -i), wd = L.weekday(k);
+      const cls = state.history[k]?.done[id] !== undefined ? 'yes' : k < t.created || !t.days.includes(wd) ? '' : k === today ? 'wait' : 'no';
+      history += `<span class="${cls}"><i></i>${DAYS[wd]}</span>`;
+    }
+    openSheet(`<h2 id="sheetTitle">${esc(t.name)}</h2>
+      <div class="art">${Art.house(t.building, t.color)}</div>
+      <p>${Art.coin} <b>${t.reward}</b> Gold · ${daysText(t.days)} · 🔥 ${L.taskStreak(state, t, today)}× in Folge</p>
+      <div class="history" aria-label="Letzte 7 Tage">${history}</div>
+      <button class="btn primary block" data-action="toggle" data-id="${id}" ${!isDue && !ok ? 'disabled' : ''}>
+        ${ok ? 'Doch nicht erledigt' : isDue ? '✓ Für heute abhaken' : 'Heute hat dieses Haus frei'}</button>
+      <button class="btn block" data-action="edit" data-id="${id}">Anpassen</button>`);
+  }
+
+  function toggle(id) {
+    const before = level();
+    const change = L.toggle(state, id, today);
+    save(); render(); closeSheet();
+    const after = level(), due = L.dueTasks(state, today);
+    if (after > before) toast(`Rathaus Level ${after}!`);
+    else if (change > 0 && due.every(t => doneToday(t.id))) toast(`+${change} Gold · Tag geschafft`);
+    else toast(change >= 0 ? `+${change} Gold` : `${change} Gold`);
+  }
+
+  function openForm(id, slot) {
+    const old = id ? task(id) : null;
+    const free = L.BUDGET - L.allocated(state, id);
+    const d = old ? { ...old, days: [...old.days] } : { name: '', building: 'huette', color: COLORS[0], days: [0, 1, 2, 3, 4, 5, 6], reward: Math.min(100, free) };
+    let picksBuilding = !!old;
+
+    openSheet(`<h2 id="sheetTitle">${old ? 'Haus anpassen' : 'Neues Haus bauen'}</h2>
+      <form id="form" novalidate>
+        <label class="field" for="name">Aufgabe</label>
+        <input type="text" id="name" maxlength="40" placeholder="z. B. Ins Gym gehen" autocomplete="off" value="${esc(d.name)}">
+        <label class="field">Gebäude</label>
+        <div class="types">${TYPES.map(k => `<button type="button" data-type="${k}" title="${Art.TYPES[k].label}" aria-label="${Art.TYPES[k].label}">${Art.house(k, '#466173')}</button>`).join('')}</div>
+        <label class="field">Dachfarbe</label>
+        <div class="row">${COLORS.map(c => `<button type="button" class="swatch" data-color="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')}
+          <input type="color" id="color" value="${d.color}" aria-label="Eigene Farbe"></div>
+        <label class="field">An welchen Tagen?</label>
+        <div class="days">${DAYS.map((n, i) => `<button type="button" data-day="${i}">${n}</button>`).join('')}</div>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn" data-preset="0123456">Täglich</button><button type="button" class="btn" data-preset="01234">Mo–Fr</button></div>
+        <label class="field" for="reward">Gold pro Erledigung</label>
+        <div class="row nowrap"><input type="range" id="range" min="0" max="${L.BUDGET}" step="10"><input type="number" id="reward" min="0" max="${free}" inputmode="numeric"></div>
+        <p class="muted" id="freeText"></p>
+        <p id="error" style="color:var(--brick);font-weight:700"></p>
+        <button class="btn primary block">${old ? 'Speichern' : 'Bauen'}</button>
+        ${old ? '<button type="button" class="btn danger block" id="del">Haus abreißen</button>' : ''}
+      </form>`);
+
+    const paint = () => {
+      document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === d.building));
+      document.querySelectorAll('[data-color]').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === d.color));
+      document.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', d.days.includes(+b.dataset.day)));
+      $('#color').value = d.color;
+      $('#range').value = d.reward;
+      $('#freeText').textContent = `Noch ${free - d.reward} von ${L.BUDGET} Münzen frei.`;
+    };
+    const setReward = v => { d.reward = Math.max(0, Math.min(free, Math.floor(+v || 0))); paint(); };
+    $('#reward').value = d.reward;
+    $('#range').oninput = e => { setReward(e.target.value); $('#reward').value = d.reward; };
+    $('#reward').oninput = e => setReward(e.target.value);
+    $('#reward').onblur = e => { e.target.value = d.reward; };
+    $('#color').oninput = e => { d.color = e.target.value; paint(); };
+    $('#name').oninput = e => {
+      d.name = e.target.value;
+      if (!picksBuilding) { d.building = HINTS.find(([re]) => re.test(d.name))?.[1] ?? 'huette'; paint(); }
+    };
+    $('#form').onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.type) { d.building = b.dataset.type; picksBuilding = true; }
+      if (b.dataset.color) d.color = b.dataset.color;
+      if (b.dataset.day) { const n = +b.dataset.day; d.days = d.days.includes(n) ? d.days.filter(x => x !== n) : [...d.days, n]; }
+      if (b.dataset.preset) d.days = [...b.dataset.preset].map(Number);
+      paint();
+    };
+    $('#form').onsubmit = e => {
+      e.preventDefault();
+      d.name = d.name.trim();
+      if (!d.name) return void ($('#error').textContent = 'Gib deiner Aufgabe einen Namen.');
+      if (!d.days.length) return void ($('#error').textContent = 'Wähle mindestens einen Tag.');
+      if (old) Object.assign(old, d);
+      else state.tasks.push({ ...d, id: 't' + Date.now().toString(36), slot: slot ?? freeSlot(), created: today });
+      closeSheet(); commit();
+    };
+    if (old) $('#del').onclick = () => ask(`„${old.name}“ wirklich abreißen? Dein verdientes Gold bleibt.`, 'Abreißen', () => {
+      state.tasks = state.tasks.filter(t => t.id !== old.id);
+      closeSheet(); commit();
+    });
+    paint();
+  }
+
+  function openShop() {
+    const lvl = level(), money = L.balance(state);
+    openSheet(`<h2 id="sheetTitle">Shop</h2>
+      <p style="font-weight:700">${Art.coin} ${num(money)} Gold</p>
+      <div class="shop">${L.SHOP.map(i => {
+        const locked = lvl < i.level;
+        return `<div class="item">${Art.item(i.type)}<b>${i.name}</b>
+          <button class="btn block ${!locked && money >= i.price ? 'primary' : ''}" data-action="buy" data-id="${i.type}" ${locked || money < i.price ? 'disabled' : ''}>
+          ${locked ? `Rathaus ${i.level}` : `${Art.coin} ${num(i.price)}`}</button></div>`;
+      }).join('')}</div>`);
+  }
+
+  function buy(type) {
+    if (!L.buy(state, type, level(), freeSlot())) return;
+    closeSheet(); commit();
+    toast(`${shopItem(type).name} steht im Dorf!`);
+  }
+
+  function openDeco(id) {
+    const owned = thing(id), def = shopItem(owned.type);
+    const refund = Math.floor(def.price / 2);
+    openSheet(`<h2 id="sheetTitle">${def.name}</h2><div class="art">${Art.item(owned.type)}</div>
+      <p class="muted">Zum Verschieben tippe unten auf „Umbauen“.</p>
+      <button class="btn danger block" data-action="sell" data-id="${id}">Verkaufen (+${num(refund)} Gold)</button>
+      <button class="btn block" data-close>Schließen</button>`);
+  }
+
+  function openHall() {
+    const lvl = level(), s = streak(), best = L.bestStreak(state, today);
+    const nextNeed = L.LEVELS[lvl];
+    openSheet(`<h2 id="sheetTitle">Rathaus · Level ${lvl}</h2>
+      <div class="art">${Art.townhall(lvl)}</div>
+      <p>Aktuelle Serie: <b>${s}</b> Tage · Rekord: <b>${best}</b> Tage</p>
+      <p class="muted">${nextNeed ? `Nächstes Level ab ${nextNeed} Tagen am Stück.` : 'Höchstes Level erreicht.'}</p>
+      <button class="btn block" data-close>Schließen</button>`);
+  }
+
+  function openCoins() {
+    const used = L.allocated(state);
+    openSheet(`<h2 id="sheetTitle">Münzen verteilen</h2>
+      <p class="muted">${used} von ${L.BUDGET} Münzen auf Häuser verteilt. Tippe ein Haus an, um seinen Wert zu ändern.</p>
+      ${state.tasks.map(t => `<div class="share row" style="justify-content:space-between">
+        <span>${esc(t.name)}</span>
+        <button class="btn" data-action="edit" data-id="${t.id}">${Art.coin} ${t.reward}</button>
+      </div>`).join('') || '<p class="muted">Noch keine Häuser vorhanden.</p>'}
+      <button class="btn block" data-close>Fertig</button>`);
+  }
+
+  function openMenu() {
+    openSheet(`<h2 id="sheetTitle">Menü</h2>
+      <label class="field" for="vName">Dorfname</label>
+      <input type="text" id="vName" maxlength="24" value="${esc(state.villageName)}">
+      <button class="btn primary block" id="saveName">Namen speichern</button>
+      <label class="field">Spielstand sichern (JSON)</label>
+      <textarea id="exportData" readonly>${esc(JSON.stringify(state))}</textarea>
+      <button class="btn block" id="copyData">Kopieren</button>
+      <button class="btn danger block" id="resetAll">Alles zurücksetzen</button>`);
+    $('#saveName').onclick = () => {
+      state.villageName = $('#vName').value.trim() || 'Halmhafen';
+      closeSheet(); commit();
+    };
+    $('#copyData').onclick = () => {
+      navigator.clipboard?.writeText($('#exportData').value);
+      toast('Spielstand kopiert');
+    };
+    $('#resetAll').onclick = () => ask('Wirklich den gesamten Spielstand löschen?', 'Löschen', () => {
+      state = L.emptyState(); closeSheet(); commit();
+    });
+  }
+
+  function addExamples() {
+    const samples = [
+      { name: 'Training', building: 'gym', color: '#466173', reward: 200 },
+      { name: 'Lesen', building: 'bibliothek', color: '#7c433a', reward: 150 },
+      { name: 'Wasser trinken', building: 'brunnen', color: '#4f6b53', reward: 100 }
+    ];
+    samples.forEach(s => state.tasks.push({ ...s, id: 't' + Math.random().toString(36).slice(2, 8), days: [0,1,2,3,4,5,6], slot: freeSlot(), created: today }));
+    commit();
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-close]') || e.target.id === 'backdrop') return closeSheet();
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const { action, id, slot } = el.dataset;
+
+    if (moving && (action === 'house' || action === 'deco' || action === 'plot')) {
+      if (!picked && (action === 'house' || action === 'deco')) { picked = id; return render(); }
+      if (picked) {
+        const target = thing(picked);
+        const destSlot = action === 'plot' ? +slot : thing(id)?.slot;
+        if (target && destSlot !== undefined) {
+          const occupant = things().find(t => t.slot === destSlot);
+          if (occupant) occupant.slot = target.slot;
+          target.slot = destSlot;
+        }
+        picked = null; save(); return render();
+      }
+    }
+
+    if (action === 'new') openForm();
+    else if (action === 'plot') openForm(null, +slot);
+    else if (action === 'house') openTask(id);
+    else if (action === 'toggle') toggle(id);
+    else if (action === 'edit') openForm(id);
+    else if (action === 'shop') openShop();
+    else if (action === 'buy') buy(id);
+    else if (action === 'deco') openDeco(id);
+    else if (action === 'sell') { const r = L.sell(state, id); closeSheet(); commit(); toast(`+${num(r)} Gold`); }
+    else if (action === 'hall') openHall();
+    else if (action === 'coins') openCoins();
+    else if (action === 'menu') openMenu();
+    else if (action === 'move') { moving = !moving; picked = null; render(); }
+    else if (action === 'examples') addExamples();
+  });
+
+  L.rollover(state, today);
+  save();
+  render();
+})();
+</script>
+</body>
+</html>
